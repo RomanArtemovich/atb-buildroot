@@ -8,5 +8,8 @@ BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-6.1.92.tar.gz"
 BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/linux_6_1_92/kernel.config"
+BR2_LINUX_KERNEL_DTS_SUPPORT=y
+BR2_LINUX_KERNEL_CUSTOM_DTS_PATH="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/linux_6_1_92/atb-rk3568-mpc-r2-ethernet.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/linux_6_1_92/atb-rk3568-mpc-r2-pcie.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/linux_6_1_92/atb-rk3568-mpc-r2-power.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/linux_6_1_92/atb-rk3568-mpc-r2-usb.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/linux_6_1_92/atb-rk3568-mpc-r2-video.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/linux_6_1_92/atb-rk3568-mpc-r2-wireless.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/linux_6_1_92/atb-rk3568-mpc-r2.dts"
+BR2_LINUX_KERNEL_INSTALL_TARGET=y
 # BR2_PACKAGE_BUSYBOX is not set
 # BR2_PACKAGE_IFUPDOWN_SCRIPTS is not set
