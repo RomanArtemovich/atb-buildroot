@@ -4,11 +4,14 @@
 
 // This controller is phy for pcie2x1 and sata2 controllers
 &combphy2 {
-	// used for SATA
 	status = "okay";
 };
 
-// This controller is connected to X13
+// !!! WARNING !!!
+// Only one allowed: "pcie2x1" or "sata2"
+
+#if 1 // 1=PCI; 0=SATA
+
 &pcie2x1 {
 	vpcie3v3-supply = <&vcc3v3_sys>;
 
@@ -19,9 +22,13 @@
 	status = "okay";
 };
 
+#else
+
 &sata2 {
 	status = "okay";
 };
+
+#endif
 
 //------------------------------------------------------------------------------
 // PCI 3.0
