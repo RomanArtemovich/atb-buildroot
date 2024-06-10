@@ -98,3 +98,11 @@ genimage --rootpath $BINARIES_DIR/tmp/rootpath \
          --inputpath $BINARIES_DIR/tmp/inputpath \
          --outputpath $BINARIES_DIR \
          --config $BINARIES_DIR/tmp/genimage.cfg
+
+################################################################################
+printf "\n\n"
+printf "################################\n"
+printf "# BUILD COMPLETED SUCCESSFULLY #\n"
+printf "################################\n"
+printf "\n\n"
+################################################################################
