@@ -5,14 +5,17 @@ BUILDROOT := buildroot-2024.02
 ################################################################################
 # default make goal
 all:
-	@echo "usage:"
+	@echo "basic commands:"
+	@echo "    make atb_rk3568_mpc_r2_linux_6_1_92"
+	@echo "    make atb_rk3568_smc_r2_linux_6_1_92"
 	@echo ""
-	@echo "make atb_rk3568_mpc_r2_linux_6_1_92"
-	@echo "make atb_rk3568_smc_r2_linux_6_1_92"
+	@echo "auxiliary commands:"
+	@echo "    make docker_drop_build_cache"
 
 
 .PHONY: atb_rk3568_mpc_r2_linux_6_1_92 \
-		atb_rk3568_smc_r2_linux_6_1_92
+		atb_rk3568_smc_r2_linux_6_1_92 \
+		docker_drop_build_cache
 
 ################################################################################
 atb_rk3568_mpc_r2_linux_6_1_92:
@@ -47,5 +50,10 @@ atb_rk3568_smc_r2_linux_6_1_92:
 		--env BR2_DL_DIR=/build/buildroot_dl \
 		$(CONTAINER_NAME) \
 		bash -c "make BR2_EXTERNAL=/build/atb_tree O=/build/output -C /build/buildroot $@_defconfig && bash"
+
+################################################################################
+
+docker_drop_build_cache:
+	docker builder prune -a -f
 
 ################################################################################
