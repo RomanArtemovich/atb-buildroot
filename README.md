@@ -7,7 +7,7 @@
 * Ubuntu
 * Linux Mint
 
-В теории подойдет любая Linux система с установленными git, make и Docker.
+В теории подойдет любая Linux система с установленными git, git-lfs, make и Docker.
 
 ## Установка зависимостей в Ubuntu 22.04
 
@@ -19,10 +19,10 @@ sudo usermod -aG docker ${USER}
 newgrp docker
 ```
 
-### git и make
+### git, git-lfs и make
 ```bash
 sudo apt update
-sudo apt -y install git make
+sudo apt -y install git git-lfs make
 ```
 
 ## Сборка

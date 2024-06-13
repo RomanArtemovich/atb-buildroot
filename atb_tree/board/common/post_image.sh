@@ -100,13 +100,9 @@ cp $BINARIES_DIR/Image $BINARIES_DIR/tmp/inputpath/
 cp $BINARIES_DIR/rootfs.ext2 $BINARIES_DIR/tmp/inputpath/
 
 ################################################################################
-# Generate rootfs tar.gz (if not exist)
-mkdir -p $BR2_DL_DIR/rootfs
-ROOTFS_TAR_GZ=$BR2_DL_DIR/rootfs/debian_12_arm64.tar.gz
-bash $BR2_EXTERNAL_ATB_TREE_PATH/board/common/rootfs/generate_debian_12_arm64_tar_gz.sh $ROOTFS_TAR_GZ
-
-################################################################################
 # Generate rootfs.ext4
+ROOTFS_TAR_GZ=$BR2_EXTERNAL_ATB_TREE_PATH/board/common/rootfs/debian_12_arm64.tar.gz
+
 dd if=/dev/zero of=$BINARIES_DIR/tmp/inputpath/debian_12.ext4 bs=1G count=1; sync
 tar -xf $ROOTFS_TAR_GZ -C $BINARIES_DIR/tmp/rootfs
 cp -rf $TARGET_DIR/lib/modules $BINARIES_DIR/tmp/rootfs/usr/lib/
