@@ -9,11 +9,10 @@ TARGETS := \
 ################################################################################
 # default make goal
 all:
-	@echo "basic commands:"
+	@echo "usage:"
 	@printf "    make %s\n" $(TARGETS)
 	@echo ""
-	@echo "auxiliary commands:"
-	@echo "    make docker_drop_build_cache"
+	@echo "    make burn_sd_card"
 
 
 .PHONY: $(TARGETS) \
@@ -40,5 +39,21 @@ $(TARGETS):
 
 docker_drop_build_cache:
 	docker builder prune -a -f
+
+################################################################################
+burn_sd_card:
+ifneq ($(and $(TARGET),$(BLKDEV)),)
+	dd if=output/$(TARGET)/images/sd_emmc.img of=/dev/$(BLKDEV) bs=1M status=progress; sync
+else
+	@echo "usage:"
+	@printf "    sudo make burn_sd_card TARGET=%s BLKDEV=sdX\n" $(TARGETS)
+	@echo ""
+	@echo "for example:"
+	@echo "    sudo make burn_sd_card TARGET=atb_rk3568_mpc_r2_linux_6_1_92 BLKDEV=sdb"
+	@echo ""
+	@echo "---------------------------------------------------------------------"
+	@echo "List of block devices:"
+	@lsblk -o NAME,TRAN,MODEL,SIZE --nodeps -e7
+endif
 
 ################################################################################
