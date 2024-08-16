@@ -2,8 +2,16 @@
 
 set -e
 
+################################################################################
+# Random PARTUUID
 BUSYBOX_PARTUUID=$(cat /proc/sys/kernel/random/uuid)
 DEBIAN_PARTUUID=$(cat /proc/sys/kernel/random/uuid)
+
+################################################################################
+# Image filename by defconfig
+eval $(cat ${BR2_CONFIG} | grep BR2_DEFCONFIG)
+DEFCONFIG=$(basename ${BR2_DEFCONFIG})
+IMAGE_NAME=${DEFCONFIG%_defconfig}
 
 ################################################################################
 EXTLINUX_TEMPLATE="\
@@ -37,7 +45,7 @@ image boot_image {
     size = 30M
 }
 
-image sd_emmc.img {
+image sd_emmc_$IMAGE_NAME.img {
 
     partition rk0-boot {
         in-partition-table = false

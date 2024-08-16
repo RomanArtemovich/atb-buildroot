@@ -43,7 +43,7 @@ docker_drop_build_cache:
 ################################################################################
 burn_sd_card:
 ifneq ($(and $(TARGET),$(BLKDEV)),)
-	dd if=output/$(TARGET)/images/sd_emmc.img of=/dev/$(BLKDEV) bs=1M status=progress; sync
+	dd if=output/$(TARGET)/images/sd_emmc_$(TARGET).img of=/dev/$(BLKDEV) bs=1M status=progress; sync
 else
 	@echo "usage:"
 	@printf "    sudo make burn_sd_card TARGET=%s BLKDEV=sdX\n" $(TARGETS)
