@@ -105,7 +105,6 @@
 				regulator-name = "VDD_LOGIC";
 				regulator-always-on;
 				regulator-boot-on;
-				regulator-init-microvolt = <900000>;
 				regulator-initial-mode = <0x2>;
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1350000>;
@@ -119,7 +118,6 @@
 			vdd_gpu: DCDC_REG2 {
 				regulator-name = "VDD_GPU";
 				regulator-always-on;
-				regulator-init-microvolt = <900000>;
 				regulator-initial-mode = <0x2>;
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1350000>;
@@ -143,7 +141,6 @@
 
 			vdd_npu: DCDC_REG4 {
 				regulator-name = "VDD_NPU";
-				regulator-init-microvolt = <900000>;
 				regulator-initial-mode = <0x2>;
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1350000>;
@@ -278,7 +275,7 @@
 				regulator-boot-on;
 
 				regulator-state-mem {
-					regulator-on-in-suspend;
+					regulator-off-in-suspend;
 				};
 			};
 
@@ -289,7 +286,7 @@
 				regulator-boot-on;
 
 				regulator-state-mem {
-					regulator-on-in-suspend;
+					regulator-off-in-suspend;
 				};
 			};
 		};
