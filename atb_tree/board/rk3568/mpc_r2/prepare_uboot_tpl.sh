@@ -13,7 +13,8 @@ TPL=${RKBIN_DIR}/rk3568_ddr_1560MHz_v1.19.bin
 BL31=${RKBIN_DIR}/rk3568_bl31_v1.44.elf
 DDRBIN_TOOL=${RKBIN_DIR}/ddrbin_tool
 
-rm -rf ${BINARIES_DIR}/tpl.bin ${BINARIES_DIR}/bl31.elf ${BINARIES_DIR}/tpl.conf
+mkdir -p ${BINARIES_DIR}
+rm -f ${BINARIES_DIR}/tpl.bin ${BINARIES_DIR}/bl31.elf ${BINARIES_DIR}/tpl.conf
 cp ${TPL} ${BINARIES_DIR}/tpl.bin
 cp ${BL31} ${BINARIES_DIR}/bl31.elf
 
