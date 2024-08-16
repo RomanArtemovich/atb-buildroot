@@ -23,13 +23,13 @@ LABEL busybox
     MENU LABEL busybox
     kernel /Image
     fdt /dtb
-    append root=PARTUUID=$BUSYBOX_PARTUUID rootfstype=ext4 rw rootwait console=ttyS2,115200
+    append root=PARTUUID=$BUSYBOX_PARTUUID rootfstype=ext4 rw rootwait
 
 LABEL Debian
     MENU LABEL Debian
     kernel /Image
     fdt /dtb
-    append root=PARTUUID=$DEBIAN_PARTUUID rootfstype=ext4 rw rootwait console=ttyS2,115200
+    append root=PARTUUID=$DEBIAN_PARTUUID rootfstype=ext4 rw rootwait
 "
 
 GENIMAGE_TEMPLATE="\

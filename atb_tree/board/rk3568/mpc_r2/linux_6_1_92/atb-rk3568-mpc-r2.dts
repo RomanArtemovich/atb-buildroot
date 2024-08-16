@@ -24,6 +24,10 @@
 		mmc3 = &sdmmc2;
 	};
 
+	chosen: chosen {
+		stdout-path = "serial2:115200n8";
+	};
+
 	gpio-leds {
 		compatible = "gpio-leds";
 
@@ -120,7 +124,7 @@
 
 	// D18
 	hym8563: rtc@51 {
-		compatible = "haoyu,hym8563";
+		compatible = "nxp,pcf8563";
 		reg = <0x51>;
 		#clock-cells = <0>;
 		clock-output-names = "rtc_32khz";
