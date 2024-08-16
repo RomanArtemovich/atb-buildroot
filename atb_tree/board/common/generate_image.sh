@@ -2,8 +2,16 @@
 
 set -e
 
+################################################################################
+# Random PARTUUID
 BUSYBOX_PARTUUID=$(cat /proc/sys/kernel/random/uuid)
 DEBIAN_PARTUUID=$(cat /proc/sys/kernel/random/uuid)
+
+################################################################################
+# Image filename by defconfig
+eval $(cat ${BR2_CONFIG} | grep BR2_DEFCONFIG)
+DEFCONFIG=$(basename ${BR2_DEFCONFIG})
+IMAGE_NAME=${DEFCONFIG%_defconfig}
 
 ################################################################################
 EXTLINUX_TEMPLATE="\
@@ -15,13 +23,13 @@ LABEL busybox
     MENU LABEL busybox
     kernel /Image
     fdt /dtb
-    append root=PARTUUID=$BUSYBOX_PARTUUID rootfstype=ext4 rw rootwait console=ttyS2,115200
+    append root=PARTUUID=$BUSYBOX_PARTUUID rootfstype=ext4 rw rootwait
 
 LABEL Debian
     MENU LABEL Debian
     kernel /Image
     fdt /dtb
-    append root=PARTUUID=$DEBIAN_PARTUUID rootfstype=ext4 rw rootwait console=ttyS2,115200
+    append root=PARTUUID=$DEBIAN_PARTUUID rootfstype=ext4 rw rootwait
 "
 
 GENIMAGE_TEMPLATE="\
@@ -37,7 +45,7 @@ image boot_image {
     size = 30M
 }
 
-image sd_emmc.img {
+image sd_emmc_$IMAGE_NAME.img {
 
     partition rk0-boot {
         in-partition-table = false
