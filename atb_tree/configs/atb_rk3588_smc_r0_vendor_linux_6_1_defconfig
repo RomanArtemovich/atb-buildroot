@@ -9,10 +9,10 @@ BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="https://github.com/Joshua-Riek/linux-r
 BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3588/smc_r0/vendor_linux_6_1/kernel.config"
 BR2_LINUX_KERNEL_DTS_SUPPORT=y
-BR2_LINUX_KERNEL_CUSTOM_DTS_PATH="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/linux_6_1_92/atb-rk3568-smc-r2-connectivity.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/linux_6_1_92/atb-rk3568-smc-r2-ethernet.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/linux_6_1_92/atb-rk3568-smc-r2-pcie.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/linux_6_1_92/atb-rk3568-smc-r2-power.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/linux_6_1_92/atb-rk3568-smc-r2-usb.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/linux_6_1_92/atb-rk3568-smc-r2-video.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/linux_6_1_92/atb-rk3568-smc-r2-wireless.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/linux_6_1_92/atb-rk3568-smc-r2.dts"
+BR2_LINUX_KERNEL_CUSTOM_DTS_PATH="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3588/smc_r0/vendor_linux_6_1/atb-rk3588-smc-r0-connectivity.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3588/smc_r0/vendor_linux_6_1/atb-rk3588-smc-r0-ethernet.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3588/smc_r0/vendor_linux_6_1/atb-rk3588-smc-r0-pcie.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3588/smc_r0/vendor_linux_6_1/atb-rk3588-smc-r0-power.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3588/smc_r0/vendor_linux_6_1/atb-rk3588-smc-r0-usb.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3588/smc_r0/vendor_linux_6_1/atb-rk3588-smc-r0-video.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3588/smc_r0/vendor_linux_6_1/atb-rk3588-smc-r0.dts"
 BR2_TARGET_ROOTFS_EXT2=y
 BR2_TARGET_ROOTFS_EXT2_LABEL="busybox"
-BR2_TARGET_ROOTFS_EXT2_SIZE="50M"
+BR2_TARGET_ROOTFS_EXT2_SIZE="150M"
 # BR2_TARGET_ROOTFS_TAR is not set
 BR2_TARGET_UBOOT=y
 BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y

@@ -42,7 +42,7 @@ image boot_image {
             "Image",
         }
     }
-    size = 30M
+    size = 100M
 }
 
 image sd_emmc_$IMAGE_NAME.img {
