@@ -82,7 +82,9 @@
 &hdmi1 {
 	status = "okay";
 	pinctrl-names = "default";
-	pinctrl-0 = <&hdmim0_tx1_hpd &hdmim1_tx1_scl &hdmim1_tx1_sda>;
+	// pinctrl-0 = <&hdmim0_tx1_hpd &hdmim1_tx1_scl &hdmim1_tx1_sda>;
+	// HDMI I2C - connected via bad multiplexer
+	pinctrl-0 = <&hdmim0_tx1_hpd>;
 	cec-enable = "false";
 };
 //--------------------------------------
