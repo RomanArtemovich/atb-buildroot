@@ -7,6 +7,7 @@
 
 #include "rockchip/rk3588.dtsi"
 #include "atb-rk3588-smc-r0-power.dtsi"
+#include "atb-rk3588-smc-r0-soc-systems.dtsi"
 #include "atb-rk3588-smc-r0-connectivity.dtsi"
 #include "atb-rk3588-smc-r0-ethernet.dtsi"
 #include "atb-rk3588-smc-r0-pcie.dtsi"
@@ -60,11 +61,6 @@
 	status = "okay";
 };
 
-// watchdog
-&wdt {
-	status = "okay";
-};
-
 &i2c4 {
 	status = "okay";
 	pinctrl-0 = <&i2c4m2_xfer>;
@@ -88,4 +84,9 @@
 		gpio-controller;
 		#gpio-cells = <2>;
 	};
+};
+
+&saradc {
+	status = "okay";
+	vref-supply = <&vcc_1v8_s0>;
 };
