@@ -3,8 +3,8 @@ CONTAINER_NAME := atb-buildroot
 BUILDROOT := buildroot-2024.02
 
 TARGETS := \
-	atb_rk3568_mpc_r2_linux_6_1_92 \
-	atb_rk3568_smc_r2_linux_6_1_92 \
+	atb_rk3568_mpc_r2_mainline_linux_6_1 \
+	atb_rk3568_smc_r2_mainline_linux_6_1 \
 	atb_rk3588_smc_r0_vendor_linux_6_1 \
 
 ################################################################################

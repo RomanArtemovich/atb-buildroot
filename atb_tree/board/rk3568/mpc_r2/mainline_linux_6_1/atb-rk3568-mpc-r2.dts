@@ -12,7 +12,7 @@
 #include "atb-rk3568-mpc-r2-power.dtsi"
 
 / {
-	model = "atb-rk3568-mpc-r2,linux_6.1.92";
+	model = "atb-rk3568-mpc-r2,mainline_linux_6_1";
 	compatible = "rockchip,rk3568";
 
 	aliases {
