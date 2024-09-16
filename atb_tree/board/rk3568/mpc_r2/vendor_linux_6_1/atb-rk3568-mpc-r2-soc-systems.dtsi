@@ -1,0 +1,34 @@
+#include <dt-bindings/display/rockchip_vop.h>
+
+//==============================================================================
+// GPU
+&gpu {
+	mali-supply = <&vdd_gpu>;
+	status = "okay";
+};
+
+//==============================================================================
+// NPU
+&rknpu {
+	rknpu-supply = <&vdd_npu>;
+	status = "okay";
+};
+
+&rknpu_mmu {
+	status = "okay";
+};
+
+
+//==============================================================================
+// watchdog
+&wdt {
+	status = "okay";
+};
+
+//==============================================================================
+// Thermal ADC
+&tsadc {
+	rockchip,hw-tshut-mode = <1>;
+	rockchip,hw-tshut-polarity = <0>;
+	status = "okay";
+};

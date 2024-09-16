@@ -86,8 +86,7 @@
 		// PMIC_INT_L
 		interrupt-parent = <&gpio0>;
 		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_LOW>;
-				rockchip,system-power-controller;
-		
+
 		vcc1-supply = <&vcc3v3_sys>;
 		vcc2-supply = <&vcc3v3_sys>;
 		vcc3-supply = <&vcc3v3_sys>;
@@ -97,7 +96,13 @@
 		vcc7-supply = <&vcc3v3_sys>;
 		vcc8-supply = <&vcc3v3_sys>;
 		vcc9-supply = <&vcc3v3_sys>;
+
 		wakeup-source;
+		rockchip,system-power-controller;
+
+		pwrkey {
+			status = "okay";
+		};
 
 		regulators {
 			vdd_logic: DCDC_REG1 {

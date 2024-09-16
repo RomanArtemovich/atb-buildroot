@@ -35,12 +35,12 @@
 	};
 };
 
-&combphy0 {
+&combphy0_us {
 	// used for USB3
 	status = "okay";
 };
 
-&combphy1 {
+&combphy1_usq {
 	// used for USB3
 	status = "okay";
 };
@@ -53,12 +53,6 @@
 	status = "okay";
 };
 
-&usb_host0_xhci {
-	extcon = <&usb2phy0>;
-	dr_mode = "host";
-	status = "okay";
-};
-
 &usb_host1_ehci {
 	status = "okay";
 };
@@ -67,21 +61,7 @@
 	status = "okay";
 };
 
-&usb_host1_xhci {
-	status = "okay";
-};
-
 &usb2phy0 {
-	status = "okay";
-};
-
-&usb2phy0_host {
-	phy-supply = <&usb_host_power>;
-	status = "okay";
-};
-
-&usb2phy0_otg {
-	phy-supply = <&usb_otg_power>;
 	status = "okay";
 };
 
@@ -89,12 +69,40 @@
 	status = "okay";
 };
 
-&usb2phy1_host {
+&u2phy0_host {
 	phy-supply = <&usb_host_power>;
 	status = "okay";
 };
 
-&usb2phy1_otg {
+&u2phy0_otg {
 	phy-supply = <&usb_otg_power>;
+	status = "okay";
+};
+
+&u2phy1_host {
+	phy-supply = <&usb_host_power>;
+	status = "okay";
+};
+
+&u2phy1_otg {
+	phy-supply = <&usb_otg_power>;
+	status = "okay";
+};
+
+&usbhost30 {
+	status = "okay";
+};
+
+&usbhost_dwc3 {
+	status = "okay";
+};
+
+&usbdrd30 {
+	status = "okay";
+};
+
+&usbdrd_dwc3 {
+	extcon = <&usb2phy0>;
+	dr_mode = "host";
 	status = "okay";
 };
