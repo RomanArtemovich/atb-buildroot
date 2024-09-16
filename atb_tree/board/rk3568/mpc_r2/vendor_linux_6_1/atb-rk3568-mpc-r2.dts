@@ -10,7 +10,7 @@
 #include "atb-rk3568-mpc-r2-usb.dtsi"
 #include "atb-rk3568-mpc-r2-video.dtsi"
 #include "atb-rk3568-mpc-r2-pcie.dtsi"
-// #include "atb-rk3568-mpc-r2-wireless.dtsi"
+#include "atb-rk3568-mpc-r2-wireless.dtsi"
 
 / {
 	model = "atb-rk3568-mpc-r2,vendor_linux_6_1";
