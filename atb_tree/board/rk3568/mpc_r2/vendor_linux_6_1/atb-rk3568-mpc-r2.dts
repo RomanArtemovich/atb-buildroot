@@ -9,7 +9,7 @@
 #include "atb-rk3568-mpc-r2-ethernet.dtsi"
 #include "atb-rk3568-mpc-r2-usb.dtsi"
 #include "atb-rk3568-mpc-r2-video.dtsi"
-// #include "atb-rk3568-mpc-r2-pcie.dtsi"
+#include "atb-rk3568-mpc-r2-pcie.dtsi"
 // #include "atb-rk3568-mpc-r2-wireless.dtsi"
 
 / {

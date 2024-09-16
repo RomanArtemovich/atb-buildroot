@@ -3,7 +3,7 @@
 //------------------------------------------------------------------------------
 
 // This controller is phy for pcie2x1 and sata2 controllers
-&combphy2 {
+&combphy2_psq {
 	status = "okay";
 };
 
@@ -13,6 +13,7 @@
 #if 1 // 1=PCI; 0=SATA
 
 &pcie2x1 {
+	compatible = "rockchip,rk3568-pcie";
 	vpcie3v3-supply = <&vcc3v3_sys>;
 
 	pinctrl-names = "default";
@@ -66,8 +67,9 @@
 //------------------------------------------------------------------------------
 // Lane 1
 &pcie3x1 {
-	bifurcation;
+	compatible = "rockchip,rk3568-pcie";
 	num-lanes = <1>;
+	rockchip,bifurcation;
 	vpcie3v3-supply = <&vcc3v3_sys>;
 
 	pinctrl-names = "default";
@@ -80,8 +82,9 @@
 //------------------------------------------------------------------------------
 // Lane 0
 &pcie3x2 {
-	bifurcation;
+	compatible = "rockchip,rk3568-pcie";
 	num-lanes = <1>;
+	rockchip,bifurcation;
 	vpcie3v3-supply = <&vcc3v3_sys>;
 
 	pinctrl-names = "default";
