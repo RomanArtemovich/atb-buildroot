@@ -35,14 +35,14 @@ LABEL Debian
 GENIMAGE_TEMPLATE="\
 image boot_image {
     vfat {
-        label = "boot"
+        label = \"boot\"
         files = {
-            "extlinux",
-            "dtb",
-            "Image",
+            \"extlinux\",
+            \"dtb\",
+            \"Image\",
         }
     }
-    size = 30M
+    size = 100M
 }
 
 image sd_emmc_$IMAGE_NAME.img {
@@ -54,19 +54,19 @@ image sd_emmc_$IMAGE_NAME.img {
     }
 
     hdimage {
-        partition-table-type = "gpt"
+        partition-table-type = \"gpt\"
         gpt-location = 1M
     }
 
     partition rk1-boot {
         in-partition-table = false
-        image = "u-boot.itb"
+        image = \"u-boot.itb\"
         offset = 8M
     }
 
     partition boot {
         in-partition-table = true
-        image = "boot_image"
+        image = \"boot_image\"
         offset = 10M
     }
 
@@ -74,16 +74,42 @@ image sd_emmc_$IMAGE_NAME.img {
         in-partition-table = true
         partition-type-uuid = L
         partition-uuid = $BUSYBOX_PARTUUID
-        image = "rootfs.ext2"
+        image = \"rootfs.ext2\"
     }
 
     partition Debian {
         in-partition-table = true
         partition-type-uuid = L
         partition-uuid = $DEBIAN_PARTUUID
-        image = "debian_12.ext4"
+        image = \"debian_12.ext4\"
     }
 }
+"
+
+EXPAND_ROOTFS_SCRIPT="\
+#!/bin/bash
+
+set -e
+
+echo \"Expand Debian partition to entire disk\"
+echo \"\"
+echo \"Where is the system?\"
+echo \"0. eMMC\"
+echo \"1. SD card\"
+read -p \"Enter number: \" BLK
+
+if [ \${BLK} -ne 0 ] && [ \${BLK} -ne 1 ]; then
+    echo \"Enter only 0 or 1\"
+    exit
+fi
+
+if [ ! -b /dev/mmcblk\${BLK}p3 ]; then
+    echo \"Device /dev/mmcblk\${BLK}p3 not found\"
+    exit
+fi
+
+parted -s -a opt -f /dev/mmcblk\${BLK} \"resizepart 3 100%%\"
+resize2fs /dev/mmcblk\${BLK}p3
 "
 
 ################################################################################
@@ -114,6 +140,8 @@ ROOTFS_TAR_GZ=$BR2_EXTERNAL_ATB_TREE_PATH/board/common/rootfs/debian_12_arm64.ta
 dd if=/dev/zero of=$BINARIES_DIR/tmp/inputpath/debian_12.ext4 bs=1G count=1; sync
 tar -xf $ROOTFS_TAR_GZ -C $BINARIES_DIR/tmp/rootfs
 cp -rf $TARGET_DIR/lib/modules $BINARIES_DIR/tmp/rootfs/usr/lib/
+printf "$EXPAND_ROOTFS_SCRIPT" > $BINARIES_DIR/tmp/rootfs/root/expand_rootfs.sh
+chmod +x $BINARIES_DIR/tmp/rootfs/root/expand_rootfs.sh
 mkfs.ext4 $BINARIES_DIR/tmp/inputpath/debian_12.ext4 -L "Debian 12" -d $BINARIES_DIR/tmp/rootfs
 
 ################################################################################

@@ -1,0 +1,90 @@
+// Rockchip RK3588 TRM V1.0-Part2-20220309.pdf
+// Chapter 16 Multiple Protocol PHY Subsystem
+// 16.2 Block Diagram
+
+/*
+Combo PIPE PHY0 - 0xFEE00000
+	combphy0_ps
+		pcie2x1l2 (PCIE20_0)
+		sata0 (SATA30_0)
+
+Combo PIPE PHY1 - 0xFEE10000
+	combphy1_ps:
+		pcie2x1l0 (PCIE20_1)
+		sata1 (SATA30_1)
+
+
+Combo PIPE PHY2 - 0xFEE20000
+	combphy2_psu:
+		pcie2x1l1 (PCIE20_2)
+		sata2 (SATA30_2)
+		usbhost3_0
+			usbhost_dwc3_0
+
+PCIe 3.0 (PHY 0 + PHY 1)
+	pcie30phy:
+		pcie3x2
+		pcie3x4
+*/
+
+//==============================================================================
+// SMARC SATA Interface
+//==============================================================================
+
+// Combo PIPE PHY0 - 0xFEE00000
+// 	combphy0_ps
+// 		pcie2x1l2 (PCIE20_0)
+// 		sata0 (SATA30_0)
+
+&combphy0_ps {
+	status = "okay";
+};
+
+&pcie2x1l2 {
+	status = "disabled";
+};
+
+&sata0 {
+	status = "okay";
+};
+
+//==============================================================================
+// SMARC PCI Interfaces
+//==============================================================================
+
+&pcie30phy {
+	rockchip,pcie30-phymode = <PHY_MODE_PCIE_NABINB>;
+	status = "okay";
+};
+
+// Used by onboard ethernet
+// &pcie2x1l0 {
+// 	num-lanes = <1>;
+// 	phys = <&pcie30phy>;
+// 	vpcie3v3-supply = <&vcc_3v3>;
+// 	status = "okay";
+// };
+
+&pcie2x1l1 {
+	num-lanes = <1>;
+	// КОСТЫЛЬ! reset пин никуда не подключен
+	reset-gpios = <&gpio4 RK_PA2 GPIO_ACTIVE_HIGH>;
+	phys = <&pcie30phy>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};
+
+&pcie3x2 {
+	num-lanes = <1>;
+	// КОСТЫЛЬ! reset пин никуда не подключен
+	reset-gpios = <&gpio4 RK_PA3 GPIO_ACTIVE_HIGH>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};
+
+&pcie3x4 {
+	num-lanes = <1>;
+	reset-gpios = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
+	vpcie3v3-supply = <&vcc_3v3>;
+	status = "okay";
+};

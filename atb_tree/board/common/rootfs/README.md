@@ -15,19 +15,22 @@ LANG=C.UTF-8 chroot $TMP_DIR qemu-aarch64-static /bin/bash
 
 /debootstrap/debootstrap --second-stage
 
-echo \"root:root\" | chpasswd
-echo \"Debian\" > /etc/hostname
-echo \"nameserver 8.8.8.8\" > /etc/resolv.conf
+echo "root:root" | chpasswd
+echo "Debian" > /etc/hostname
+echo "nameserver 8.8.8.8" > /etc/resolv.conf
 
-echo \"deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware\" > /etc/apt/sources.list
+useradd --shell /bin/bash --create-home user
+echo "user:user" | chpasswd
+usermod -a -G sudo user
+
+echo "deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware" > /etc/apt/sources.list
 apt update
 
 tasksel install standard
-apt -y install htop net-tools network-manager rfkill bluez firmware-atheros
+apt -y install htop net-tools network-manager rfkill bluez firmware-atheros usbutils parted curl sudo
 exit
 
 rm $TMP_DIR/usr/bin/qemu-aarch64-static
-rm $TMP_DIR/target_script.sh
 
 tar -czf $OUTPUT_FILE -C $TMP_DIR .
 

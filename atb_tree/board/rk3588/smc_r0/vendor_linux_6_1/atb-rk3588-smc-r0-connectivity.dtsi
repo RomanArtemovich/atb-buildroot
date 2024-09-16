@@ -1,0 +1,106 @@
+// External SMARC interfaces
+
+//==============================================================================
+// SERIAL
+//==============================================================================
+
+// SER0
+&uart9 {
+	pinctrl-0 = <&uart9m1_xfer &uart9m1_ctsn &uart9m1_rtsn>;
+	status = "okay";
+};
+
+// SER1
+// console - &uart2
+
+// &uart3 {
+// 	pinctrl-0 = <&uart3m0_xfer>;
+// 	status = "okay";
+// };
+
+// SER2
+&uart6 {
+	pinctrl-0 = <&uart6m1_xfer &uart6m1_ctsn &uart6m1_rtsn>;
+	status = "okay";
+};
+
+// SER3
+// &uart6 {
+// 	pinctrl-0 = <&uart6m0_xfer>;
+// 	pinctrl-names = "default";
+// 	status = "okay";
+// };
+
+//==============================================================================
+// I2C
+//==============================================================================
+
+// I2C_PM
+&i2c5 {
+	pinctrl-0 = <&i2c5m4_xfer>;
+	status = "okay";
+};
+
+// I2C_GP
+&i2c3 {
+	pinctrl-0 = <&i2c3m3_xfer>;
+	status = "okay";
+};
+
+// I2C_LCD
+&i2c8 {
+	pinctrl-0 = <&i2c8m1_xfer>;
+	status = "okay";
+};
+
+// I2C_CAM0
+&i2c7 {
+	pinctrl-0 = <&i2c7m0_xfer>;
+	status = "okay";
+};
+
+// I2C_CAM1
+// i2c1 used to control vdd_npu_s0
+// &i2c1 {
+// 	pinctrl-0 = <&i2c1m4_xfer>;
+// 	status = "okay";
+// };
+
+//==============================================================================
+// SPI
+//==============================================================================
+
+// SPI0
+&spi0 {
+	pinctrl-0 = <&spi0m2_cs0 &spi0m2_cs1 &spi0m2_pins>;
+	status = "okay";
+
+	spidev0@0 {
+		compatible = "semtech,sx1301"; // spidev
+		reg = <0>;
+	};
+
+	spidev1@1 {
+		compatible = "semtech,sx1301"; // spidev
+		reg = <1>;
+	};
+};
+
+// SPI1
+// Not used
+
+//==============================================================================
+// CAN
+//==============================================================================
+
+// CAN0
+&can0 {
+	pinctrl-0 = <&can0m0_pins>;
+	status = "okay";
+};
+
+// CAN1
+&can1 {
+	pinctrl-0 = <&can1m1_pins>;
+	status = "okay";
+};

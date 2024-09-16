@@ -1,0 +1,154 @@
+#include "dt-bindings/usb/pd.h"
+
+/{
+	usb20_power: usb20-power {
+		compatible = "regulator-fixed";
+		gpio = <&gpio3 RK_PD0 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb20_power_pin>;
+		regulator-name = "usb20_power";
+		power-active-low;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	usb30_power: usb30-power {
+		compatible = "regulator-fixed";
+		gpio = <&gpio3 RK_PD3 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb30_power_pin>;
+		regulator-name = "usb30_power";
+		power-active-low;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+};
+
+&pinctrl {
+	usb {
+		usb20_power_pin: usb20-power-pin {
+			rockchip,pins = <3 RK_PD0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		usb30_power_pin: usb30-power-pin {
+			rockchip,pins = <3 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+//==============================================================================
+//  USB 2.0
+//==============================================================================
+
+//------------------------------------------------------------------------------
+// USB1 + USB4 (D19 - CH335F - USB HUB)
+//------------------------------------------------------------------------------
+// USB2.0 PHY
+&u2phy2 {
+	status="okay";
+};
+
+&u2phy2_host {
+	status="okay";
+};
+
+//------------------------------------------------------------------------------
+// USB20_HOST0 controller
+&usb_host0_ehci {
+	status="okay";
+};
+
+&usb_host0_ohci {
+	status="okay";
+};
+
+//------------------------------------------------------------------------------
+// USB2 + USB5 (D21 - CH335F - USB HUB)
+//------------------------------------------------------------------------------
+// USB2.0 PHY
+&u2phy3 {
+	status="okay";
+};
+
+&u2phy3_host {
+	status="okay";
+};
+
+//------------------------------------------------------------------------------
+// USB20_HOST1 controller
+&usb_host1_ehci {
+	status="okay";
+};
+
+&usb_host1_ohci {
+	status="okay";
+};
+
+//==============================================================================
+// USB 3.0
+//==============================================================================
+
+//------------------------------------------------------------------------------
+// USB3OTG_0 (USB0 + SS_USB2)
+//------------------------------------------------------------------------------
+// USB2.0 PHY
+&u2phy0 {
+	status = "okay";
+};
+
+&u2phy0_otg {
+	status = "okay";
+};
+
+//------------------------------------------------------------------------------
+// USBDP PHY
+&usbdp_phy0 {
+	status = "okay";
+};
+
+&usbdp_phy0_u3 {
+	status = "okay";
+};
+
+//------------------------------------------------------------------------------
+// USB3OTG controller
+&usbdrd3_0 {
+	status = "okay";
+};
+
+&usbdrd_dwc3_0 {
+	status = "okay";
+};
+
+
+//------------------------------------------------------------------------------
+// USB3OTG_1 (USB3 + SS_USB3)
+//------------------------------------------------------------------------------
+// USB2.0 PHY
+&u2phy1 {
+	status = "okay";
+};
+
+&u2phy1_otg {
+	status = "okay";
+};
+
+//------------------------------------------------------------------------------
+// USBDP PHY
+&usbdp_phy1 {
+	status = "okay";
+};
+
+&usbdp_phy1_u3 {
+	status = "okay";
+};
+
+//------------------------------------------------------------------------------
+// USB3OTG controller
+&usbdrd3_1{
+	status = "okay";
+};
+
+&usbdrd_dwc3_1{
+	status = "okay";
+};
