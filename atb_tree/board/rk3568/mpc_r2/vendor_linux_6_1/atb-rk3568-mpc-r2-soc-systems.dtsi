@@ -9,14 +9,81 @@
 
 //==============================================================================
 // NPU
-// &rknpu {
-// 	rknpu-supply = <&vdd_npu>;
-// 	status = "okay";
-// };
+&rknpu {
+	rknpu-supply = <&vdd_npu>;
+	status = "okay";
+};
 
-// &rknpu_mmu {
-// 	status = "okay";
-// };
+&rknpu_mmu {
+	status = "okay";
+};
+
+&bus_npu {
+	bus-supply = <&vdd_logic>;
+	pvtm-supply = <&vdd_cpu>;
+	status = "okay";
+};
+
+//==============================================================================
+// Raster Graphic Acceleration
+&rk_rga {
+	status = "okay";
+};
+
+//==============================================================================
+// Encoders / Decoders
+&mpp_srv {
+	status = "okay";
+};
+
+&vdpu {
+	status = "okay";
+};
+
+&vdpu_mmu {
+	status = "okay";
+};
+
+&vepu {
+	status = "okay";
+};
+
+&vepu_mmu {
+	status = "okay";
+};
+
+&jpegd {
+	status = "okay";
+};
+
+&jpegd_mmu {
+	status = "okay";
+};
+
+&rkvdec {
+	status = "okay";
+};
+
+&rkvdec_mmu {
+	status = "okay";
+};
+
+&rkvenc {
+	venc-supply = <&vdd_logic>;
+	status = "okay";
+};
+
+&rkvenc_mmu {
+	status = "okay";
+};
+
+&iep {
+	status = "okay";
+};
+
+&iep_mmu {
+	status = "okay";
+};
 
 
 //==============================================================================
