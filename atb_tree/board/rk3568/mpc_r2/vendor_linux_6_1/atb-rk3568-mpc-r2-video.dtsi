@@ -142,3 +142,27 @@
 &video_phy0 {
 	status = "okay";
 };
+
+// Touchscreen
+&i2c1 {
+	status = "okay";
+
+	tsc2007: touchscreen@48 {
+		compatible = "ti,tsc2007";
+		reg = <0x48>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_irq>;
+		interrupt-parent = <&gpio1>;
+		interrupts = <RK_PB3 IRQ_TYPE_LEVEL_LOW>;
+		gpios = <&gpio1 RK_PB3 GPIO_ACTIVE_LOW>;
+		ti,x-plate-ohms = <680>;
+	};
+};
+
+&pinctrl {
+	touchscreen {
+		touchscreen_irq: touchscreen-irq {
+			rockchip,pins = <1 RK_PB3 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
