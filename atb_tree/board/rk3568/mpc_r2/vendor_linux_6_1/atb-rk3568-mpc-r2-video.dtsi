@@ -156,6 +156,8 @@
 		interrupts = <RK_PB3 IRQ_TYPE_LEVEL_LOW>;
 		gpios = <&gpio1 RK_PB3 GPIO_ACTIVE_LOW>;
 		ti,x-plate-ohms = <680>;
+		touchscreen-inverted-x;
+		touchscreen-inverted-y;
 	};
 };
 
