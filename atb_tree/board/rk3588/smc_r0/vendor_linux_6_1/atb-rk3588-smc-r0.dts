@@ -10,6 +10,7 @@
 #include "atb-rk3588-smc-r0-soc-systems.dtsi"
 #include "atb-rk3588-smc-r0-connectivity.dtsi"
 #include "atb-rk3588-smc-r0-ethernet.dtsi"
+#include "atb-rk3588-smc-r0-i2s-sound.dtsi"
 #include "atb-rk3588-smc-r0-pcie.dtsi"
 #include "atb-rk3588-smc-r0-usb.dtsi"
 #include "atb-rk3588-smc-r0-video.dtsi"
