@@ -6,6 +6,7 @@
 
 #include "atb-rk3568-smc-r2-connectivity.dtsi"
 #include "atb-rk3568-smc-r2-ethernet.dtsi"
+#include "atb-rk3568-smc-r2-i2s-sound.dtsi"
 #include "atb-rk3568-smc-r2-usb.dtsi"
 #include "atb-rk3568-smc-r2-video.dtsi"
 #include "atb-rk3568-smc-r2-pcie.dtsi"
