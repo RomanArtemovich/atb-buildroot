@@ -1,4 +1,3 @@
-
 /{
 	sound {
 		status = "okay";
@@ -18,28 +17,30 @@
 
 &i2s0_8ch {
 	status = "okay";
-	pinctrl-names = "default";
-	pinctrl-0 = <&i2s0_lrck &i2s0_sclk &i2s0_sdi0 &i2s0_sdo0>;
+	pinctrl-0 = <&i2s0_lrck>, <&i2s0_sclk>, <&i2s0_sdi0>, <&i2s0_sdo0>;
+	rockchip,trcm-sync-tx-only;
 };
 
 // I2C_GP
 &i2c3 {
 	status = "okay";
+
 	tlv320aic32x4: audio-codec@18 {
-		status = "okay";
-		compatible = "ti,tlv320aic32x4";
 		reg = <0x18>;
-		#sound-dai-cells = <0>;
-		clocks = <&mclkout_i2s0>;
+		compatible = "ti,tlv320aic32x4";
+
 		clock-names = "mclk";
+		clocks = <&mclkout_i2s0>;
 		assigned-clocks = <&mclkout_i2s0>;
 		assigned-clock-rates = <12288000>;
+
 		pinctrl-names = "default";
 		pinctrl-0 = <&i2s0_mclk>;
 
+		#clock-cells = <1>;
+		#sound-dai-cells = <0>;
+
 		ldoin-supply = <&vcc_3v3>;
-		iov-supply = <&vcc_3v3>;
-		dv-supply = <&vcc_3v3>;
-		av-supply = <&vcc_3v3>;
+		iov-supply = <&vcc_1v8_s0>;
 	};
 };
