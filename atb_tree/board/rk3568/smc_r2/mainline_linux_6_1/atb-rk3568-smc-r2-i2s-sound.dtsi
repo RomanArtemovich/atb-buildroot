@@ -5,6 +5,20 @@
 		simple-audio-card,name = "I2S_AUDIO";
 		simple-audio-card,mclk-fs = <256>;
 
+		simple-audio-card,widgets =
+			"Line", "Line In",
+			"Line", "Line Out",
+			"Microphone", "Mic Jack";
+
+		simple-audio-card,routing =
+			"IN1_L", "Line In",
+			"IN1_R", "Line In",
+			"Line Out", "HPL",
+			"Line Out", "HPR",
+			"IN3_L", "Mic Jack",
+			"IN3_R", "Mic Jack",
+			"Mic Jack", "Mic Bias";
+
 		simple-audio-card,cpu {
 			sound-dai = <&i2s1_8ch>;
 		};
