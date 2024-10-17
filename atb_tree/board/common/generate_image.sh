@@ -92,10 +92,9 @@ EXPAND_ROOTFS_SCRIPT="\
 set -e
 
 ROOT_DEV=\$(findmnt -n -o SOURCE /)
-BLKDEV=\$(echo \$ROOT_DEV | cut -d 'p' -f 1)
-PART=\$(echo \$ROOT_DEV | cut -d 'p' -f 2)
+BLKDEV=\"/dev/\$(lsblk -ndo PKNAME \$ROOT_DEV)\"
 
-/usr/sbin/parted -s -a opt -f \$BLKDEV \"resizepart \$PART 100%%\"
+/usr/sbin/parted -s -a opt -f \$BLKDEV \"resizepart 3 100%%\"
 /usr/sbin/resize2fs \$ROOT_DEV
 "
 
