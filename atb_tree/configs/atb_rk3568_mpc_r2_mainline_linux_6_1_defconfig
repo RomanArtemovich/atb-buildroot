@@ -10,6 +10,8 @@ BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/mainline_linux_6_1/kernel.config"
 BR2_LINUX_KERNEL_DTS_SUPPORT=y
 BR2_LINUX_KERNEL_CUSTOM_DTS_PATH="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/mainline_linux_6_1/atb-rk3568-mpc-r2-ethernet.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/mainline_linux_6_1/atb-rk3568-mpc-r2-pcie.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/mainline_linux_6_1/atb-rk3568-mpc-r2-power.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/mainline_linux_6_1/atb-rk3568-mpc-r2-usb.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/mainline_linux_6_1/atb-rk3568-mpc-r2-video.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/mainline_linux_6_1/atb-rk3568-mpc-r2-wireless.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/mainline_linux_6_1/atb-rk3568-mpc-r2.dts"
+BR2_TARGET_ROOTFS_CPIO=y
+BR2_TARGET_ROOTFS_CPIO_GZIP=y
 BR2_TARGET_ROOTFS_EXT2=y
 BR2_TARGET_ROOTFS_EXT2_LABEL="busybox"
 BR2_TARGET_ROOTFS_EXT2_SIZE="50M"
@@ -18,7 +20,7 @@ BR2_TARGET_UBOOT=y
 BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y
 BR2_TARGET_UBOOT_CUSTOM_GIT=y
 BR2_TARGET_UBOOT_CUSTOM_REPO_URL="https://git.atb-e.ru/cpu_soft/u-boot.git"
-BR2_TARGET_UBOOT_CUSTOM_REPO_VERSION="v2024.07.atb-r2"
+BR2_TARGET_UBOOT_CUSTOM_REPO_VERSION="v2024.10.atb-r3"
 BR2_TARGET_UBOOT_BOARD_DEFCONFIG="atb_rk3568_mpc_r2"
 BR2_TARGET_UBOOT_NEEDS_PYELFTOOLS=y
 # BR2_TARGET_UBOOT_FORMAT_BIN is not set

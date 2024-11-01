@@ -91,25 +91,11 @@ EXPAND_ROOTFS_SCRIPT="\
 
 set -e
 
-echo \"Expand Debian partition to entire disk\"
-echo \"\"
-echo \"Where is the system?\"
-echo \"0. eMMC\"
-echo \"1. SD card\"
-read -p \"Enter number: \" BLK
+ROOT_DEV=\$(findmnt -n -o SOURCE /)
+BLKDEV=\"/dev/\$(lsblk -ndo PKNAME \$ROOT_DEV)\"
 
-if [ \${BLK} -ne 0 ] && [ \${BLK} -ne 1 ]; then
-    echo \"Enter only 0 or 1\"
-    exit
-fi
-
-if [ ! -b /dev/mmcblk\${BLK}p3 ]; then
-    echo \"Device /dev/mmcblk\${BLK}p3 not found\"
-    exit
-fi
-
-parted -s -a opt -f /dev/mmcblk\${BLK} \"resizepart 3 100%%\"
-resize2fs /dev/mmcblk\${BLK}p3
+/usr/sbin/parted -s -a opt -f \$BLKDEV \"resizepart 3 100%%\"
+/usr/sbin/resize2fs \$ROOT_DEV
 "
 
 ################################################################################

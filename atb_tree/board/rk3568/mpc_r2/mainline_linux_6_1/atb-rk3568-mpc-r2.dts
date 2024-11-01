@@ -22,10 +22,14 @@
 		mmc1 = &sdmmc0;
 		mmc2 = &sdmmc1;
 		mmc3 = &sdmmc2;
+
+		serial0 = &uart2; // console UART
+		serial1 = &uart0;
+		serial2 = &uart1;
 	};
 
 	chosen: chosen {
-		stdout-path = "serial2:115200n8";
+		stdout-path = "serial0:115200n8";
 	};
 
 	gpio-leds {
