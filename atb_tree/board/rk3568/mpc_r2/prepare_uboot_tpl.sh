@@ -25,6 +25,6 @@ ${DDRBIN_TOOL} rk3568 -g ${BINARIES_DIR}/tpl.conf ${BINARIES_DIR}/tpl.bin
 sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' ${BINARIES_DIR}/tpl.conf
 
 # Write TPL configuration
-${DDRBIN_TOOL} rk3568 ${BINARIES_DIR}/tpl.conf ${BINARIES_DIR}/tpl.bin
+${DDRBIN_TOOL} rk3568 ${BINARIES_DIR}/tpl.conf ${BINARIES_DIR}/tpl.bin > /dev/null
 
 ################################################################################
