@@ -44,18 +44,6 @@ docker_drop_build_cache:
 
 ################################################################################
 burn_sd_card:
-ifneq ($(and $(TARGET),$(BLKDEV)),)
-	dd if=output/$(TARGET)/images/sd_emmc_$(TARGET).img of=/dev/$(BLKDEV) bs=1M status=progress; sync
-else
-	@echo "usage:"
-	@printf "    sudo make burn_sd_card TARGET=%s BLKDEV=sdX\n" $(TARGETS)
-	@echo ""
-	@echo "for example:"
-	@echo "    sudo make burn_sd_card TARGET=atb_rk3568_mpc_r2_linux_6_1_92 BLKDEV=sdb"
-	@echo ""
-	@echo "---------------------------------------------------------------------"
-	@echo "List of block devices:"
-	@lsblk -o NAME,TRAN,MODEL,SIZE --nodeps -e7
-endif
+	@sudo python3 ./scripts/burn_sd_card.py $(TARGETS)
 
 ################################################################################
