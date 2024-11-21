@@ -6,7 +6,7 @@
 
 #include "atb-rk3568-mpc-r2-ethernet.dtsi"
 #include "atb-rk3568-mpc-r2-usb.dtsi"
-#include "atb-rk3568-mpc-r2-video.dtsi"
+#include "atb-rk3568-mpc-r2-video-dsi.dtsi"
 #include "atb-rk3568-mpc-r2-pcie.dtsi"
 #include "atb-rk3568-mpc-r2-wireless.dtsi"
 #include "atb-rk3568-mpc-r2-power.dtsi"
@@ -143,5 +143,10 @@
 &tsadc {
 	rockchip,hw-tshut-mode = <1>;
 	rockchip,hw-tshut-polarity = <0>;
+	status = "okay";
+};
+
+&gpu {
+	mali-supply = <&vdd_gpu>;
 	status = "okay";
 };

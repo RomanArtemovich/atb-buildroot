@@ -1,0 +1,125 @@
+#include <dt-bindings/soc/rockchip,vop2.h>
+
+&vop {
+	assigned-clocks = <&cru DCLK_VOP0>, <&cru DCLK_VOP1>;
+	assigned-clock-parents = <&pmucru PLL_HPLL>, <&cru PLL_VPLL>;
+	status = "okay";
+};
+
+&vop_mmu {
+	status = "okay";
+};
+
+&vp1 {
+	vp1_out_dsi0: endpoint@ROCKCHIP_VOP2_EP_MIPI0 {
+		reg = <ROCKCHIP_VOP2_EP_MIPI0>;
+		remote-endpoint = <&dsi0_in_vp1>;
+	};
+};
+
+//==============================================================================
+// DSI
+
+/{
+	dsi_power: dsi_power {
+		compatible = "regulator-fixed";
+		gpio = <&gpio3 RK_PC4 GPIO_ACTIVE_HIGH>;
+		regulator-name = "dsi_power";
+		vin-supply = <&vcc3v3_sys>;
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+	};
+};
+
+&dsi0 {
+	status = "okay";
+	compatible = "rockchip,rk3568-mipi-dsi";
+
+	dsi_panel: dsi-panel@0 {
+		compatible = "simple-panel-dsi";
+		power-supply = <&dsi_power>;
+
+		bpc = <8>;
+		connector-type = <16>; // DRM_MODE_CONNECTOR_DSI
+		// bus-format = <0x100a>; // MEDIA_BUS_FMT_RGB888_1X24
+		width-mm = <135>;
+		height-mm = <216>;
+
+		status = "okay";
+		reg = <0>;
+		reset-gpios = <&gpio3 RK_PA2 GPIO_ACTIVE_LOW>;
+
+		prepare-delay-ms = <120>;
+		reset-delay-ms = <120>;
+		init-delay-ms = <120>;
+		stbyb-delay-ms = <120>;
+		enable-delay-ms = <100>;
+		disable-delay-ms = <120>;
+		unprepare-delay-ms = <120>;
+
+		dsi,flags = <0xa03>;
+		dsi,format = <0>;
+		dsi,lanes = <2>;
+
+		panel-init-sequence = [15 00 02 e0 00 15 00 02 e1 93 15 00 02 e2 65 15 00 02 e3 f8 15 00 02 80 03 15 00 02 e0 01 15 00 02 00 00 15 00 02 01 72 15 00 02 03 00 15 00 02 04 65 15 00 02 0c 74 15 00 02 17 00 15 00 02 18 b7 15 00 02 19 00 15 00 02 1a 00 15 00 02 1b b7 15 00 02 1c 00 15 00 02 24 fe 15 00 02 37 19 15 00 02 38 05 15 00 02 39 00 15 00 02 3a 01 15 00 02 3b 01 15 00 02 3c 70 15 00 02 3d ff 15 00 02 3e ff 15 00 02 3f ff 15 00 02 40 06 15 00 02 41 a0 15 00 02 43 1e 15 00 02 44 0f 15 00 02 45 28 15 00 02 4b 04 15 00 02 55 02 15 00 02 56 01 15 00 02 57 a9 15 00 02 58 0a 15 00 02 59 0a 15 00 02 5a 37 15 00 02 5b 19 15 00 02 5d 78 15 00 02 5e 63 15 00 02 5f 54 15 00 02 60 48 15 00 02 61 45 15 00 02 62 38 15 00 02 63 3d 15 00 02 64 28 15 00 02 65 43 15 00 02 66 41 15 00 02 67 43 15 00 02 68 62 15 00 02 69 50 15 00 02 6a 57 15 00 02 6b 49 15 00 02 6c 44 15 00 02 6d 37 15 00 02 6e 23 15 00 02 6f 10 15 00 02 70 78 15 00 02 71 63 15 00 02 72 54 15 00 02 73 49 15 00 02 74 45 15 00 02 75 38 15 00 02 76 3d 15 00 02 77 28 15 00 02 78 43 15 00 02 79 41 15 00 02 7a 43 15 00 02 7b 62 15 00 02 7c 50 15 00 02 7d 57 15 00 02 7e 49 15 00 02 7f 44 15 00 02 80 37 15 00 02 81 23 15 00 02 82 10 15 00 02 e0 02 15 00 02 00 47 15 00 02 01 47 15 00 02 02 45 15 00 02 03 45 15 00 02 04 4b 15 00 02 05 4b 15 00 02 06 49 15 00 02 07 49 15 00 02 08 41 15 00 02 09 1f 15 00 02 0a 1f 15 00 02 0b 1f 15 00 02 0c 1f 15 00 02 0d 1f 15 00 02 0e 1f 15 00 02 0f 5f 15 00 02 10 5f 15 00 02 11 57 15 00 02 12 77 15 00 02 13 35 15 00 02 14 1f 15 00 02 15 1f 15 00 02 16 46 15 00 02 17 46 15 00 02 18 44 15 00 02 19 44 15 00 02 1a 4a 15 00 02 1b 4a 15 00 02 1c 48 15 00 02 1d 48 15 00 02 1e 40 15 00 02 1f 1f 15 00 02 20 1f 15 00 02 21 1f 15 00 02 22 1f 15 00 02 23 1f 15 00 02 24 1f 15 00 02 25 5f 15 00 02 26 5f 15 00 02 27 57 15 00 02 28 77 15 00 02 29 35 15 00 02 2a 1f 15 00 02 2b 1f 15 00 02 58 40 15 00 02 59 00 15 00 02 5a 00 15 00 02 5b 10 15 00 02 5c 06 15 00 02 5d 40 15 00 02 5e 01 15 00 02 5f 02 15 00 02 60 30 15 00 02 61 01 15 00 02 62 02 15 00 02 63 03 15 00 02 64 6b 15 00 02 65 05 15 00 02 66 0c 15 00 02 67 73 15 00 02 68 09 15 00 02 69 03 15 00 02 6a 56 15 00 02 6b 08 15 00 02 6c 00 15 00 02 6d 04 15 00 02 6e 04 15 00 02 6f 88 15 00 02 70 00 15 00 02 71 00 15 00 02 72 06 15 00 02 73 7b 15 00 02 74 00 15 00 02 75 f8 15 00 02 76 00 15 00 02 77 d5 15 00 02 78 2e 15 00 02 79 12 15 00 02 7a 03 15 00 02 7b 00 15 00 02 7c 00 15 00 02 7d 03 15 00 02 7e 7b 15 00 02 e0 04 15 00 02 00 0e 15 00 02 02 b3 15 00 02 09 60 15 00 02 0e 2a 15 00 02 36 59 15 00 02 e0 00 15 00 02 80 01 15 00 02 e0 00 15 00 02 11 00 15 78 02 29 00];
+		panel-exit-sequence = <0x5000128 0x5000110>;
+
+		display_timings0: display-timings {
+			native-mode = <&timing>;
+
+			timing: timing0 {
+				clock-frequency = <25000000>;
+				hactive = <800>;
+				vactive = <1280>;
+
+				hsync-len = <18>;
+				hback-porch = <20>;
+				hfront-porch = <40>;
+
+				vsync-len = <4>;
+				vback-porch = <20>;
+				vfront-porch = <20>;
+
+				hsync-active = <0>;
+				vsync-active = <0>;
+				de-active = <0>;
+				pixelclk-active = <1>;
+			};
+		};
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				panel_in_dsi0: endpoint {
+					remote-endpoint = <&dsi0_out_panel>;
+				};
+			};
+		};
+	};
+};
+
+&dsi_dphy0 {
+	status = "okay";
+};
+
+&dsi0_in {
+	dsi0_in_vp1: endpoint@1 {
+		remote-endpoint = <&vp1_out_dsi0>;
+	};
+};
+
+
+&dsi0_out {
+	dsi0_out_panel: endpoint@0 {
+		remote-endpoint = <&panel_in_dsi0>;
+	};
+};
+
+//==============================================================================

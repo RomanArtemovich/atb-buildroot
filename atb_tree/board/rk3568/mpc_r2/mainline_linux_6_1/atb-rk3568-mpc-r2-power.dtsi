@@ -42,12 +42,12 @@
 	pmuio1-supply = <&vcc3v3_pmu>;		// 3.3V_VCC_PMU
 	pmuio2-supply = <&vcc3v3_pmu>;		// 3.3V_VCC_PMU
 	vccio1-supply = <&vccio_acodec>;	// 3.3V_VCCIO
-	vccio2-supply = <&vcc_1v8>;			// 1.8V_VCC
+	vccio2-supply = <&vcc_1v8>;		// 1.8V_VCC
 	vccio3-supply = <&vccio_sd>;		// 3.3V_VCCIO_SD
-	vccio4-supply = <&vcc_1v8>;			// 1.8V_VCC
-	vccio5-supply = <&vcc_3v3>;			// 3.3V_VCC
-	vccio6-supply = <&vcc_1v8>;			// 1.8V_VCC
-	vccio7-supply = <&vcc_3v3>;			// 3.3V_VCC
+	vccio4-supply = <&vcc_1v8>;		// 1.8V_VCC
+	vccio5-supply = <&vcc_3v3>;		// 3.3V_VCC
+	vccio6-supply = <&vcc_1v8>;		// 1.8V_VCC
+	vccio7-supply = <&vcc_3v3>;		// 3.3V_VCC
 	status = "okay";
 };
 
@@ -117,6 +117,7 @@
 			vdd_gpu: DCDC_REG2 {
 				regulator-name = "vdd_gpu";
 				regulator-always-on;
+				regulator-boot-on;
 				regulator-initial-mode = <0x2>;
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1350000>;
@@ -140,6 +141,8 @@
 
 			vdd_npu: DCDC_REG4 {
 				regulator-name = "vdd_npu";
+				regulator-always-on;
+				regulator-boot-on;
 				regulator-initial-mode = <0x2>;
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1350000>;
@@ -164,6 +167,8 @@
 
 			vdda0v9_image: LDO_REG1 {
 				regulator-name = "vdda0v9_image";
+				regulator-always-on;
+				regulator-boot-on;
 				regulator-min-microvolt = <900000>;
 				regulator-max-microvolt = <900000>;
 
@@ -200,6 +205,7 @@
 			vccio_acodec: LDO_REG4 {
 				regulator-name = "vccio_acodec";
 				regulator-always-on;
+				regulator-boot-on;
 				regulator-min-microvolt = <3300000>;
 				regulator-max-microvolt = <3300000>;
 
@@ -260,6 +266,8 @@
 
 			vcca1v8_image: LDO_REG9 {
 				regulator-name = "vcca1v8_image";
+				regulator-always-on;
+				regulator-boot-on;
 				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
 
