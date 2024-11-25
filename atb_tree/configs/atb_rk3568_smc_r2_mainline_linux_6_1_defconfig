@@ -3,6 +3,7 @@ BR2_cortex_a55=y
 BR2_TOOLCHAIN_EXTERNAL=y
 BR2_ROOTFS_PRE_BUILD_SCRIPT="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r2/prepare_uboot_tpl.sh"
 BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/common/generate_image.sh"
+BR2_ROOTFS_POST_SCRIPT_ARGS="1024"
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-6.1.92.tar.gz"
