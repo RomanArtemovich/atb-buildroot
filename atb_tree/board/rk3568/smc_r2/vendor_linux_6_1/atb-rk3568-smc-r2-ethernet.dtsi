@@ -35,13 +35,12 @@
 	assigned-clock-parents = <&cru SCLK_GMAC1_RGMII_SPEED>;
 
 	pinctrl-names = "default";
-	pinctrl-0 = <	&gmac1m1_miim
-					&gmac1m1_tx_bus2
-					&gmac1m1_rx_bus2
-					&gmac1m1_rgmii_clk
-					&gmac1m1_rgmii_bus
-					&gmac1m1_clkinout
-					&rgmii_phy1_reset_pin>;
+	pinctrl-0 = <	&gmac1m0_tx_bus2
+			&gmac1m0_rx_bus2
+			&gmac1m0_rgmii_clk
+			&gmac1m0_rgmii_bus
+			&gmac1m0_clkinout
+			&rgmii_phy1_reset_pin>;
 
 	snps,reset-gpio = <&gpio3 RK_PD5 GPIO_ACTIVE_HIGH>;
 	snps,reset-active-high;
@@ -75,13 +74,13 @@
 &pinctrl {
 	rgmii_phy0_reset {
 		rgmii_phy0_reset_pin: rgmii-phy0-reset-pin {
-			rockchip,pins = <2 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
+			rockchip,pins = <3 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
 	rgmii_phy1_reset {
 		rgmii_phy1_reset_pin: rgmii-phy1-reset-pin {
-			rockchip,pins = <2 RK_PD5 RK_FUNC_GPIO &pcfg_pull_none>;
+			rockchip,pins = <3 RK_PD5 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 };
