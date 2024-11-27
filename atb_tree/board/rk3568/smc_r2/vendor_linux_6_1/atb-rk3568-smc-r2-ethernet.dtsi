@@ -55,7 +55,6 @@
 	status = "okay";
 };
 
-
 &mdio0 {
 	rgmii_phy0: ethernet-phy@1 {
 		compatible = "ethernet-phy-ieee802.3-c22";
@@ -70,11 +69,10 @@
 	};
 };
 
-
 &pinctrl {
 	rgmii_phy0_reset {
 		rgmii_phy0_reset_pin: rgmii-phy0-reset-pin {
-			rockchip,pins = <3 RK_PD3 RK_FUNC_GPIO &pcfg_pull_none>;
+			rockchip,pins = <3 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
