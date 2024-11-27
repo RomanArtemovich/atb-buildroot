@@ -4,6 +4,7 @@
 #include <dt-bindings/leds/common.h>
 #include <dt-bindings/pinctrl/rockchip.h>
 
+#include "atb-rk3568-smc-r2-connectivity.dtsi"
 #include "atb-rk3568-smc-r2-power.dtsi"
 #include "atb-rk3568-smc-r2-soc-systems.dtsi"
 #include "atb-rk3568-smc-r2-ethernet.dtsi"
@@ -38,11 +39,6 @@
 
 // console
 &uart2 {
-	status = "okay";
-};
-
-// GPS
-&uart0 {
 	status = "okay";
 };
 
