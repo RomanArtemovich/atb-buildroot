@@ -1,0 +1,50 @@
+stages:
+  - build
+
+variables:
+  BUILDROOT: buildroot-2024.02.6
+
+################################################################################
+.common:
+  stage: build
+  timeout: 4h
+  tags: [buildroot]
+  image: romanartemovich/atb-buildroot:latest
+  script:
+    - tar -xf ${BUILDROOT}.tar.gz; cd ${BUILDROOT}
+    - ln -s /buildroot/dl dl
+    - make BR2_EXTERNAL=../atb_tree ${CI_JOB_NAME}_defconfig
+    - make source
+    - make
+    - cd -; mv ${BUILDROOT}/output/images/sd_emmc_${CI_JOB_NAME}.img .
+  artifacts:
+      name: "${CI_JOB_NAME}"
+      paths:
+        - sd_emmc_${CI_JOB_NAME}.img
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "master"
+      when: always
+
+
+################################################################################
+# RK3568 MPC
+atb_rk3568_mpc_r2_mainline_linux_6_1:
+  extends: .common
+
+atb_rk3568_mpc_r2_vendor_linux_6_1:
+  extends: .common
+
+
+################################################################################
+# RK3568 SMC
+atb_rk3568_smc_r2_mainline_linux_6_1:
+  extends: .common
+
+atb_rk3568_smc_r2_vendor_linux_6_1:
+  extends: .common
+
+
+################################################################################
+# RK3588 SMC
+atb_rk3588_smc_r0_vendor_linux_6_1:
+  extends: .common
