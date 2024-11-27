@@ -28,6 +28,6 @@ sed -i 's/uart baudrate=1500000/uart baudrate=115200/g' ${BINARIES_DIR}/tpl.conf
 sed -i 's/lp4_freq=2112/lp4_freq=1560/g' ${BINARIES_DIR}/tpl.conf
 
 # Write TPL configuration
-${DDRBIN_TOOL} rk3588 ${BINARIES_DIR}/tpl.conf ${BINARIES_DIR}/tpl.bin
+${DDRBIN_TOOL} rk3588 ${BINARIES_DIR}/tpl.conf ${BINARIES_DIR}/tpl.bin > /dev/null
 
 ################################################################################

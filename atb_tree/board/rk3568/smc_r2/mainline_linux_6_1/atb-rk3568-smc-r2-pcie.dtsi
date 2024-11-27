@@ -88,9 +88,5 @@
 		pcie30_L1_reset_pin: pcie30-L1-reset-pin {
 			rockchip,pins = <0 RK_PC3 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
-
-		pcie20_reset_pin: pcie20-reset-pin {
-			rockchip,pins = <3 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
 	};
 };

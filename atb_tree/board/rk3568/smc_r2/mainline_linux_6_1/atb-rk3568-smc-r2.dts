@@ -5,13 +5,13 @@
 #include <dt-bindings/pinctrl/rockchip.h>
 
 #include "atb-rk3568-smc-r2-connectivity.dtsi"
+#include "atb-rk3568-smc-r2-power.dtsi"
 #include "atb-rk3568-smc-r2-ethernet.dtsi"
 #include "atb-rk3568-smc-r2-i2s-sound.dtsi"
 #include "atb-rk3568-smc-r2-usb.dtsi"
 #include "atb-rk3568-smc-r2-video.dtsi"
 #include "atb-rk3568-smc-r2-pcie.dtsi"
 #include "atb-rk3568-smc-r2-wireless.dtsi"
-#include "atb-rk3568-smc-r2-power.dtsi"
 
 / {
 	model = "atb-rk3568-smc-r2,mainline_linux_6_1";
@@ -47,7 +47,7 @@
 	non-removable;
 	pinctrl-names = "default";
 	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
-	vmmc-supply = <&vcc3v3>;
+	vmmc-supply = <&vcc_3v3>;
 	vqmmc-supply = <&vcc_1v8>;
 	status = "okay";
 };
@@ -61,7 +61,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
 	sd-uhs-sdr50;
-	vmmc-supply = <&vcc3v3>;
+	vmmc-supply = <&vcc_3v3>;
 	vqmmc-supply = <&vccio_sd>;
 	status = "okay";
 };
@@ -72,7 +72,6 @@
 	pinctrl-0 = <&fspi_pins>;
 	status = "okay";
 
-	// Flash - D26
 	flash@0 {
 		compatible = "winbond,w25q128fw", "jedec,spi-nor";
 		reg = <0>;

@@ -17,7 +17,7 @@
 #include "atb-rk3588-smc-r0-csi-camera.dtsi"
 
 / {
-	model = "atb-rk3588-smc-r0";
+	model = "atb-rk3588-smc-r0,vendor_linux_6_1";
 	compatible = "rockchip,rk3588";
 
 	aliases {

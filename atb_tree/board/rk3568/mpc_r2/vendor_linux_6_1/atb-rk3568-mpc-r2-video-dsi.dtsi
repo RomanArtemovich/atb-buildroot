@@ -1,4 +1,4 @@
-#include <dt-bindings/soc/rockchip,vop2.h>
+#include <dt-bindings/display/rockchip_vop.h>
 #include <dt-bindings/display/drm_mipi_dsi.h>
 #include <dt-bindings/display/media-bus-format.h>
 

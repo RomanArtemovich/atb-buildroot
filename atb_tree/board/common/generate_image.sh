@@ -2,6 +2,15 @@
 
 set -e
 
+ROOTFS_SIZE_MB=$2
+
+# Check if a Variable Is a Number
+if [[ ! $ROOTFS_SIZE_MB =~ ^[0-9]+$ ]]; then
+    echo "ROOTFS_SIZE_MB = $ROOTFS_SIZE_MB"
+    echo "BR2_ROOTFS_POST_SCRIPT_ARGS: first arg is not a number"
+    exit -1
+fi
+
 ################################################################################
 # Random PARTUUID
 BUSYBOX_PARTUUID=$(cat /proc/sys/kernel/random/uuid)
@@ -123,7 +132,7 @@ cp $BINARIES_DIR/rootfs.ext2 $BINARIES_DIR/tmp/inputpath/
 # Generate rootfs.ext4
 ROOTFS_TAR_GZ=$BR2_EXTERNAL_ATB_TREE_PATH/board/common/rootfs/debian_12_arm64.tar.gz
 
-dd if=/dev/zero of=$BINARIES_DIR/tmp/inputpath/debian_12.ext4 bs=1G count=1; sync
+dd if=/dev/zero of=$BINARIES_DIR/tmp/inputpath/debian_12.ext4 bs=1M count=$ROOTFS_SIZE_MB; sync
 tar -xf $ROOTFS_TAR_GZ -C $BINARIES_DIR/tmp/rootfs
 cp -rf $TARGET_DIR/lib/modules $BINARIES_DIR/tmp/rootfs/usr/lib/
 printf "$EXPAND_ROOTFS_SCRIPT" > $BINARIES_DIR/tmp/rootfs/root/expand_rootfs.sh
