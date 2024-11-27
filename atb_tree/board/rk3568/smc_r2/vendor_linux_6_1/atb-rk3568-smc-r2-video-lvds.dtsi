@@ -97,27 +97,27 @@
 
 //==============================================================================
 // Touchscreen
-&i2c1 {
-	status = "okay";
+&spi2 {
 
-	tsc2007: touchscreen@48 {
-		compatible = "ti,tsc2007";
-		reg = <0x48>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&touchscreen_irq>;
-		interrupt-parent = <&gpio1>;
-		interrupts = <RK_PB3 IRQ_TYPE_LEVEL_LOW>;
-		gpios = <&gpio1 RK_PB3 GPIO_ACTIVE_LOW>;
-		ti,x-plate-ohms = <680>;
-		touchscreen-inverted-x;
-		touchscreen-inverted-y;
-	};
-};
+	/delete-node/ spidev1@1;
 
-&pinctrl {
-	touchscreen {
-		touchscreen_irq: touchscreen-irq {
-			rockchip,pins = <1 RK_PB3 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
+	tsc2046@1 {
+		compatible = "ti,tsc2046";
+		reg = <1>;
+		vcc-supply = <&vcc3v3_sys>;
+		spi-max-frequency = <100000>;
+
+		interrupt-parent = <&gpio3>;
+		interrupts = <RK_PC3 IRQ_TYPE_LEVEL_LOW>;
+		pendown-gpio = <&gpio3 RK_PC3 IRQ_TYPE_LEVEL_LOW>;
+
+		ti,x-min = /bits/ 16 <100>;
+		ti,x-max = /bits/ 16 <4000>;
+		ti,y-min = /bits/ 16 <300>;
+		ti,y-max = /bits/ 16 <3900>;
+		ti,x-plate-ohms = /bits/ 16 <100>;
+		ti,pressure-max = /bits/ 16 <255>;
+
+		wakeup-source;
 	};
 };
