@@ -48,6 +48,7 @@
 	vccio5-supply = <&vcc_1v8>;	// +1.8v
 	vccio6-supply = <&vcc_3v3>;	// +3.3v
 	vccio7-supply = <&vcc_1v8>;	// +1.8v
+
 	status = "okay";
 };
 
@@ -58,9 +59,9 @@
 	status = "okay";
 
 	vdd_cpu: regulator@1c {
-		compatible = "tcs,tcs4525";
+		compatible = "tcs,tcs452x";
 		reg = <0x1c>;
-		// PMIC_SLEEP_H
+		// PMIC_SLEEP
 		vsel-gpios = <&gpio0 RK_PA2 GPIO_ACTIVE_HIGH>;
 		fcs,suspend-voltage-selector = <1>;
 		regulator-name = "vdd_cpu";
@@ -72,7 +73,7 @@
 		vin-supply = <&vcc5v0_sys>;
 
 		regulator-state-mem {
-			regulator-off-in-suspend;
+			regulator-on-in-suspend;
 		};
 	};
 
@@ -81,9 +82,10 @@
 		reg = <0x20>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pmic_int_pin>;
-		// PMIC_INT_L
+		// PMIC_INT
 		interrupt-parent = <&gpio0>;
 		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_LOW>;
+		rockchip,system-power-controller;
 
 		vcc1-supply = <&vcc3v3_sys>;
 		vcc2-supply = <&vcc3v3_sys>;
@@ -96,7 +98,6 @@
 		vcc9-supply = <&vcc3v3_sys>;
 
 		wakeup-source;
-		rockchip,system-power-controller;
 
 		pwrkey {
 			status = "okay";

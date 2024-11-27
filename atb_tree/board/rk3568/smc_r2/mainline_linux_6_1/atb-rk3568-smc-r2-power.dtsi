@@ -41,13 +41,13 @@
 &pmu_io_domains {
 	pmuio1-supply = <&vcc3v3_pmu>;	// +3.3v_PMU
 	pmuio2-supply = <&vcc3v3_pmu>;	// +3.3v_PMU -> DC/DC -> +1.8v_PMU
-	vccio1-supply = <&vcc_1v8>;		// +1.8v
-	vccio2-supply = <&vcc_1v8>;		// +1.8v
+	vccio1-supply = <&vcc_1v8>;	// +1.8v
+	vccio2-supply = <&vcc_1v8>;	// +1.8v
 	vccio3-supply = <&vccio_sd>;	// VCCIO_SD
-	vccio4-supply = <&vcc_1v8>;		// +1.8v
-	vccio5-supply = <&vcc_1v8>;		// +1.8v
-	vccio6-supply = <&vcc3v3>;		// +3.3v
-	vccio7-supply = <&vcc_1v8>;		// +1.8v
+	vccio4-supply = <&vcc_1v8>;	// +1.8v
+	vccio5-supply = <&vcc_1v8>;	// +1.8v
+	vccio6-supply = <&vcc_3v3>;	// +3.3v
+	vccio7-supply = <&vcc_1v8>;	// +1.8v
 
 	status = "okay";
 };
@@ -58,7 +58,6 @@
 
 	status = "okay";
 
-	// D11
 	vdd_cpu: regulator@1c {
 		compatible = "tcs,tcs452x";
 		reg = <0x1c>;
@@ -78,13 +77,12 @@
 		};
 	};
 
-	// D10
 	rk809: pmic@20 {
 		compatible = "rockchip,rk809";
 		reg = <0x20>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pmic_int_pin>;
-		// PMIC_INT_
+		// PMIC_INT
 		interrupt-parent = <&gpio0>;
 		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_LOW>;
 		rockchip,system-power-controller;
@@ -98,6 +96,7 @@
 		vcc7-supply = <&vcc3v3_sys>;
 		vcc8-supply = <&vcc3v3_sys>;
 		vcc9-supply = <&vcc3v3_sys>;
+
 		wakeup-source;
 
 		regulators {
@@ -118,6 +117,7 @@
 			vdd_gpu: DCDC_REG2 {
 				regulator-name = "VDD_GPU";
 				regulator-always-on;
+				regulator-boot-on;
 				regulator-initial-mode = <0x2>;
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1350000>;
@@ -141,7 +141,10 @@
 
 			vdd_npu: DCDC_REG4 {
 				regulator-name = "VDD_NPU";
+				regulator-always-on;
+				regulator-boot-on;
 				regulator-initial-mode = <0x2>;
+				regulator-init-microvolt = <900000>;
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1350000>;
 				regulator-ramp-delay = <6001>;
@@ -165,6 +168,8 @@
 
 			vdda0v9_image: LDO_REG1 {
 				regulator-name = "+0.9v_VDDA_I";
+				regulator-always-on;
+				regulator-boot-on;
 				regulator-min-microvolt = <900000>;
 				regulator-max-microvolt = <900000>;
 
@@ -201,6 +206,7 @@
 			vccio_acodec: LDO_REG4 {
 				regulator-name = "+3.3vA";
 				regulator-always-on;
+				regulator-boot-on;
 				regulator-min-microvolt = <3300000>;
 				regulator-max-microvolt = <3300000>;
 
@@ -261,6 +267,8 @@
 
 			vcca1v8_image: LDO_REG9 {
 				regulator-name = "+1.8v_VDDA_I";
+				regulator-always-on;
+				regulator-boot-on;
 				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
 
@@ -269,7 +277,7 @@
 				};
 			};
 
-			vcc3v3: SWITCH_REG1 {
+			vcc_3v3: SWITCH_REG1 {
 				regulator-name = "+3.3v";
 				regulator-always-on;
 				regulator-boot-on;
