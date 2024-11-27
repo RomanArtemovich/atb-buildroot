@@ -43,7 +43,6 @@ $(TARGETS):
 		bash -c "make BR2_EXTERNAL=/build/atb_tree O=/build/output -C /build/buildroot $@_defconfig && bash"
 
 ################################################################################
-
 docker_drop_build_cache:
 	docker builder prune -a -f
 
