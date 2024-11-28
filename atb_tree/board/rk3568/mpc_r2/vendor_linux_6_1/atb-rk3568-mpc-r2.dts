@@ -8,7 +8,7 @@
 #include "atb-rk3568-mpc-r2-soc-systems.dtsi"
 #include "atb-rk3568-mpc-r2-ethernet.dtsi"
 #include "atb-rk3568-mpc-r2-usb.dtsi"
-#include "atb-rk3568-mpc-r2-video-dsi.dtsi"
+// #include "atb-rk3568-mpc-r2-video-dsi.dtsi"
 #include "atb-rk3568-mpc-r2-video-hdmi.dtsi"
 // #include "atb-rk3568-mpc-r2-video-lvds.dtsi"
 #include "atb-rk3568-mpc-r2-pcie.dtsi"
