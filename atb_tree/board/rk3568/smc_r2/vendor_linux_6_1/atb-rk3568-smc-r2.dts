@@ -9,11 +9,13 @@
 #include "atb-rk3568-smc-r2-soc-systems.dtsi"
 #include "atb-rk3568-smc-r2-ethernet.dtsi"
 #include "atb-rk3568-smc-r2-usb.dtsi"
-// #include "atb-rk3568-smc-r2-video-dsi.dtsi"
-#include "atb-rk3568-smc-r2-video-hdmi.dtsi"
-// #include "atb-rk3568-smc-r2-video-lvds.dtsi"
 #include "atb-rk3568-smc-r2-pcie.dtsi"
 #include "atb-rk3568-smc-r2-wireless.dtsi"
+
+// #include "atb-rk3568-smc-r2-video-dsi.dtsi"
+#include "atb-rk3568-smc-r2-video-displayport.dtsi"
+#include "atb-rk3568-smc-r2-video-hdmi.dtsi"
+// #include "atb-rk3568-smc-r2-video-lvds.dtsi"
 
 / {
 	model = "atb-rk3568-smc-r2,vendor_linux_6_1";
