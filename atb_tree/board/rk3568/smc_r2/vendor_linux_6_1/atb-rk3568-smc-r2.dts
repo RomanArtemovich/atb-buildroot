@@ -83,6 +83,11 @@
 	};
 };
 
+&saradc {
+	vref-supply = <&vcca_1v8>;
+	status = "okay";
+};
+
 &i2c0 {
 	// D14
 	pcf8563: rtc@51 {
