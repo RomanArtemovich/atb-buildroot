@@ -43,6 +43,19 @@
 	pinctrl-0 = <&i2c0_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
+
+	bmc_cmd@5e {
+		compatible = "atmel,24c128";
+		reg = <0x5e>;
+		size = <128>;
+		pagesize = <128>;
+	};
+	bmc_dfu@5f {
+		compatible = "atmel,24c128";
+		reg = <0x5f>;
+		pagesize = <128>;
+		size = <14080>;
+	};
 };
 
 // I2C_GP
@@ -50,6 +63,11 @@
 	pinctrl-0 = <&i2c4m1_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
+
+	eeprom@50 {
+		compatible = "atmel,at24c16";
+		reg = <0x50>;
+	};
 };
 
 //------------------------------------------------------------------------------

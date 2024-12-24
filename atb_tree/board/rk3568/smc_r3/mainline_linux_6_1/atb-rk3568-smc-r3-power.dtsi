@@ -27,6 +27,16 @@
 		regulator-max-microvolt = <5000000>;
 		vin-supply = <&dc_12v>;
 	};
+
+	vcc1v8_pmu: vcc1v8-pmu {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc1v8_pmu";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		vin-supply = <&vcc3v3_pmu>;
+	};
 };
 
 &pinctrl {
@@ -40,13 +50,13 @@
 
 &pmu_io_domains {
 	pmuio1-supply = <&vcc3v3_pmu>;	// +3.3v_PMU
-	pmuio2-supply = <&vcc3v3_pmu>;	// +3.3v_PMU -> DC/DC -> +1.8v_PMU
+	pmuio2-supply = <&vcc1v8_pmu>;	// +1.8v_PMU
 	vccio1-supply = <&vcc_1v8>;	// +1.8v
 	vccio2-supply = <&vcc_1v8>;	// +1.8v
 	vccio3-supply = <&vccio_sd>;	// VCCIO_SD
 	vccio4-supply = <&vcc_1v8>;	// +1.8v
 	vccio5-supply = <&vcc_1v8>;	// +1.8v
-	vccio6-supply = <&vcc_3v3>;	// +3.3v
+	vccio6-supply = <&vcc_1v8>;	// +1.8v
 	vccio7-supply = <&vcc_1v8>;	// +1.8v
 
 	status = "okay";
