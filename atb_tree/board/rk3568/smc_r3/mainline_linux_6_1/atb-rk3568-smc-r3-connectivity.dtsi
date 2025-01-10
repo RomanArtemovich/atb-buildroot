@@ -54,7 +54,7 @@
 		compatible = "atmel,24c128";
 		reg = <0x5f>;
 		pagesize = <128>;
-		size = <14080>;
+		size = <32768>;
 	};
 };
 
