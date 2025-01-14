@@ -1,0 +1,60 @@
+/{
+	sound {
+		compatible = "simple-audio-card";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,name = "I2S_AUDIO";
+		simple-audio-card,mclk-fs = <256>;
+
+		simple-audio-card,widgets =
+			"Line", "Line In",
+			"Line", "Line Out",
+			"Microphone", "Mic Jack";
+
+		simple-audio-card,routing =
+			"IN1_L", "Line In",
+			"IN1_R", "Line In",
+			"Line Out", "HPL",
+			"Line Out", "HPR",
+			"IN3_L", "Mic Jack",
+			"IN3_R", "Mic Jack",
+			"Mic Jack", "Mic Bias";
+
+		simple-audio-card,cpu {
+			sound-dai = <&i2s1_8ch>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&tlv320aic32x4>;
+		};
+	};
+};
+
+&i2s1_8ch {
+	status = "okay";
+	pinctrl-0 = <&i2s1m0_lrcktx>, <&i2s1m0_sclktx>, <&i2s1m0_sdi0>, <&i2s1m0_sdo0>;
+	rockchip,trcm-sync-tx-only;
+};
+
+// I2C_GP
+&i2c4 {
+	status = "okay";
+
+	tlv320aic32x4: audio-codec@18 {
+		reg = <0x18>;
+		compatible = "ti,tlv320aic32x4";
+
+		clock-names = "mclk";
+		clocks = <&cru I2S1_MCLKOUT_TX>;
+		assigned-clocks = <&cru I2S1_MCLKOUT_TX>;
+		assigned-clock-parents = <&cru CLK_I2S1_8CH_TX>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2s1m0_mclk>;
+
+		#clock-cells = <1>;
+		#sound-dai-cells = <0>;
+
+		ldoin-supply = <&vcc3v3_sys>;
+		iov-supply = <&vcc_1v8>;
+	};
+};
