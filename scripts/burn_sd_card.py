@@ -50,7 +50,7 @@ try:
 		print("\nerror: input is not a number!")
 		exit(1)
 
-	if not 1 <= int(sel) < len(sys.argv):
+	if not 1 <= int(sel) < len(devices):
 		print("\nerror: input number out of range!")
 		exit(1)
 
