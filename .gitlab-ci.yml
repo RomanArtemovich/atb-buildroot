@@ -45,6 +45,11 @@ atb_rk3568_smc_r2_mainline_linux_6_1:
 atb_rk3568_smc_r2_vendor_linux_6_1:
   extends: .common
 
+atb_rk3568_smc_r3_mainline_linux_6_1:
+  extends: .common
+
+atb_rk3568_smc_r3_vendor_linux_6_1:
+  extends: .common
 
 ################################################################################
 # RK3588 SMC
