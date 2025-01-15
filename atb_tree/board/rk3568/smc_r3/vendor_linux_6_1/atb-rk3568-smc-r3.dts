@@ -11,6 +11,7 @@
 #include "atb-rk3568-smc-r3-usb.dtsi"
 #include "atb-rk3568-smc-r3-pcie.dtsi"
 #include "atb-rk3568-smc-r3-wireless.dtsi"
+// #include "atb-rk3568-smc-r3-sata.dtsi"
 
 // #include "atb-rk3568-smc-r3-video-dsi.dtsi"
 #include "atb-rk3568-smc-r3-video-displayport.dtsi"

@@ -21,12 +21,12 @@
 };
 
 &combphy0_us {
-	// used for USB3
+	// used for USB3 or SATA
 	status = "okay";
 };
 
 &combphy1_usq {
-	// used for USB3
+	// used for USB3 or SATA
 	status = "okay";
 };
 
