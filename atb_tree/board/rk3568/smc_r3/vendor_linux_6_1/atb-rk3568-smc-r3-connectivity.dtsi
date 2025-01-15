@@ -65,7 +65,7 @@
 	status = "okay";
 
 	eeprom@50 {
-		compatible = "atmel,24c32";
+		compatible = "atmel,24c16";
 		reg = <0x50>;
 	};
 };
