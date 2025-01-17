@@ -125,8 +125,8 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&hdmim0_tx0_hpd>;
+	hpd-gpios = <&gpio1 RK_PA5 GPIO_ACTIVE_HIGH>;
 	#sound-dai-cells = <1>;
-	force-hpd;
 
 	ports {
 		port@1 {
