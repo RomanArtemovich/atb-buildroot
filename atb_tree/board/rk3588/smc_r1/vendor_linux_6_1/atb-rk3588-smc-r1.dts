@@ -6,22 +6,22 @@
 
 
 #include "rockchip/rk3588.dtsi"
-#include "atb-rk3588-smc-r0-power.dtsi"
-#include "atb-rk3588-smc-r0-soc-systems.dtsi"
-#include "atb-rk3588-smc-r0-connectivity.dtsi"
-#include "atb-rk3588-smc-r0-ethernet.dtsi"
-#include "atb-rk3588-smc-r0-i2s-sound.dtsi"
-#include "atb-rk3588-smc-r0-pcie.dtsi"
-#include "atb-rk3588-smc-r0-usb.dtsi"
-#include "atb-rk3588-smc-r0-video.dtsi"
-#include "atb-rk3588-smc-r0-csi-camera.dtsi"
+#include "atb-rk3588-smc-r1-power.dtsi"
+#include "atb-rk3588-smc-r1-soc-systems.dtsi"
+#include "atb-rk3588-smc-r1-connectivity.dtsi"
+#include "atb-rk3588-smc-r1-ethernet.dtsi"
+#include "atb-rk3588-smc-r1-i2s-sound.dtsi"
+#include "atb-rk3588-smc-r1-pcie.dtsi"
+#include "atb-rk3588-smc-r1-usb.dtsi"
+#include "atb-rk3588-smc-r1-video.dtsi"
+#include "atb-rk3588-smc-r1-csi-camera.dtsi"
 
 / {
-	model = "atb-rk3588-smc-r0,vendor_linux_6_1";
+	model = "atb-rk3588-smc-r1,vendor_linux_6_1";
 	compatible = "rockchip,rk3588";
 
 	aliases {
-		ethernet0 = &rtl8125;
+		ethernet0 = &gmac0;
 		ethernet1 = &gmac1;
 		mmc0 = &sdhci;
 		mmc1 = &sdmmc;
