@@ -1,0 +1,94 @@
+/dts-v1/;
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+
+#include "rockchip/rk3588.dtsi"
+#include "atb-rk3588-smc-r0-power.dtsi"
+#include "atb-rk3588-smc-r0-soc-systems.dtsi"
+#include "atb-rk3588-smc-r0-connectivity.dtsi"
+#include "atb-rk3588-smc-r0-ethernet.dtsi"
+#include "atb-rk3588-smc-r0-i2s-sound.dtsi"
+#include "atb-rk3588-smc-r0-pcie.dtsi"
+#include "atb-rk3588-smc-r0-usb.dtsi"
+#include "atb-rk3588-smc-r0-video.dtsi"
+#include "atb-rk3588-smc-r0-csi-camera.dtsi"
+
+/ {
+	model = "atb-rk3588-smc-r0,vendor_linux_6_1";
+	compatible = "rockchip,rk3588";
+
+	aliases {
+		ethernet0 = &rtl8125;
+		ethernet1 = &gmac1;
+		mmc0 = &sdhci;
+		mmc1 = &sdmmc;
+
+		serial0 = &uart2;
+		serial1 = &uart0;
+		serial2 = &uart1;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+};
+
+// console
+&uart2 {
+	pinctrl-0 = <&uart2m0_xfer>;
+	status = "okay";
+};
+
+// EMMC
+&sdhci {
+	bus-width = <8>;
+	cap-mmc-highspeed;
+	mmc-hs200-1_8v;
+	no-sd;
+	no-sdio;
+	non-removable;
+	status = "okay";
+};
+
+// SD Card
+&sdmmc {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	disable-wp;
+	no-mmc;
+	no-sdio;
+	status = "okay";
+};
+
+&i2c4 {
+	status = "okay";
+	pinctrl-0 = <&i2c4m2_xfer>;
+
+	// D12
+	pcf8563: rtc@51 {
+		compatible = "nxp,pcf85063a";
+		reg = <0x51>;
+
+		clock {
+			compatible = "fixed-clock";
+			#clock-cells = <0>;
+			clock-frequency = <32768>;
+		};
+	};
+
+	// D30
+	tca9534: gpio@20 {
+		compatible = "nxp,pca9534";
+		reg = <0x20>;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+};
+
+&saradc {
+	status = "okay";
+	vref-supply = <&vcc_1v8_s0>;
+};
