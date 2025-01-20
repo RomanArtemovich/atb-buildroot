@@ -136,6 +136,9 @@
 		reg = <0x20>;
 		gpio-controller;
 		#gpio-cells = <2>;
+
+		gpio-line-names =
+			"", "GPIO12", "GPIO13", "", "", "", "", "";
 	};
 };
 
