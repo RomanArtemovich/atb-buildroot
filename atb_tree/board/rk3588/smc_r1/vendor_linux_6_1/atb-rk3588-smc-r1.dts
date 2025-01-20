@@ -10,11 +10,14 @@
 #include "atb-rk3588-smc-r1-soc-systems.dtsi"
 #include "atb-rk3588-smc-r1-connectivity.dtsi"
 #include "atb-rk3588-smc-r1-ethernet.dtsi"
-#include "atb-rk3588-smc-r1-i2s-sound.dtsi"
+// #include "atb-rk3588-smc-r1-i2s-sound.dtsi"
 #include "atb-rk3588-smc-r1-pcie.dtsi"
 #include "atb-rk3588-smc-r1-usb.dtsi"
 #include "atb-rk3588-smc-r1-video.dtsi"
-#include "atb-rk3588-smc-r1-csi-camera.dtsi"
+// #include "atb-rk3588-smc-r1-csi-camera.dtsi"
+
+
+#define ENABLE_EMMC_DISABLE_QSPI
 
 / {
 	model = "atb-rk3588-smc-r1,vendor_linux_6_1";
@@ -34,6 +37,19 @@
 	chosen {
 		stdout-path = "serial0:115200n8";
 	};
+
+	#ifdef ENABLE_EMMC_DISABLE_QSPI
+	emmc_qspi_mux: emmc-qspi-mux {
+		regulator-boot-on;
+		regulator-always-on;
+		compatible = "regulator-fixed";
+		regulator-name = "emmc_qspi_mux";
+		pinctrl-names = "default";
+		pinctrl-0 = <&emmc_qspi_mux_pin>;
+		gpio = <&gpio1 RK_PB0 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+	#endif
 };
 
 // console
@@ -42,25 +58,64 @@
 	status = "okay";
 };
 
+#ifdef ENABLE_EMMC_DISABLE_QSPI
 // EMMC
 &sdhci {
 	bus-width = <8>;
-	cap-mmc-highspeed;
-	mmc-hs200-1_8v;
-	no-sd;
-	no-sdio;
+	max-frequency = <200000000>;
 	non-removable;
+	vmmc-supply = <&vcc_3v3_s0>;
+	vqmmc-supply = <&vcc_1v8_s0>;
 	status = "okay";
 };
+#else
+// QSPI
+&sfc {
+	pinctrl-names = "default";
+	pinctrl-0 = <&fspim0_pins>;
+	status = "okay";
+
+	flash@0 {
+		compatible = "winbond,w25q128fw", "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <24000000>;
+	};
+};
+#endif
 
 // SD Card
 &sdmmc {
 	bus-width = <4>;
 	cap-sd-highspeed;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
 	disable-wp;
-	no-mmc;
-	no-sdio;
+	sd-uhs-sdr50;
+	sd-uhs-sdr104;
+	vmmc-supply = <&vcc_3v3_s0>;
+	vqmmc-supply = <&vccio_sd_s0>;
 	status = "okay";
+};
+
+&i2c0 {
+	bmc_cmd@5e {
+		compatible = "atmel,24c128";
+		reg = <0x5e>;
+		size = <128>;
+		pagesize = <128>;
+	};
+	bmc_dfu@5f {
+		compatible = "atmel,24c128";
+		reg = <0x5f>;
+		pagesize = <128>;
+		size = <32768>;
+	};
+};
+
+&i2c8 {
+	eeprom@50 {
+		compatible = "atmel,24c16";
+		reg = <0x50>;
+	};
 };
 
 &i2c4 {
@@ -69,14 +124,10 @@
 
 	// D12
 	pcf8563: rtc@51 {
-		compatible = "nxp,pcf85063a";
+		compatible = "nxp,pcf8563";
 		reg = <0x51>;
-
-		clock {
-			compatible = "fixed-clock";
-			#clock-cells = <0>;
-			clock-frequency = <32768>;
-		};
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
 	};
 
 	// D30
@@ -91,4 +142,12 @@
 &saradc {
 	status = "okay";
 	vref-supply = <&vcc_1v8_s0>;
+};
+
+&pinctrl {
+	mux {
+		emmc_qspi_mux_pin: emmc-qspi-mux-pin {
+			rockchip,pins = <1 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
 };
