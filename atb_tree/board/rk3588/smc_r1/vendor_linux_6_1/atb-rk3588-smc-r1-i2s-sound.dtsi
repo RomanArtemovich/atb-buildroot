@@ -22,7 +22,7 @@
 };
 
 // I2C_GP
-&i2c3 {
+&i2c8 {
 	status = "okay";
 
 	tlv320aic32x4: audio-codec@18 {
