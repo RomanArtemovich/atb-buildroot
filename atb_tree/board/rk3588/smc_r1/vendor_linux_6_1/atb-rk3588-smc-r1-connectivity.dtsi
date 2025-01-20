@@ -4,67 +4,61 @@
 // SERIAL
 //==============================================================================
 
-// SER0
+// SER0 (P129, P130, P131, P132)
 &uart9 {
 	pinctrl-0 = <&uart9m1_xfer &uart9m1_ctsn &uart9m1_rtsn>;
 	status = "okay";
 };
 
-// SER1
+// SER1 (P134, P135)
 // console - &uart2
 
-// &uart3 {
-// 	pinctrl-0 = <&uart3m0_xfer>;
-// 	status = "okay";
-// };
-
-// SER2
-&uart6 {
-	pinctrl-0 = <&uart6m1_xfer &uart6m1_ctsn &uart6m1_rtsn>;
+// SER2 (P136, P137, P138, P139)
+&uart1 {
+	pinctrl-0 = <&uart1m1_xfer &uart1m1_ctsn &uart1m1_rtsn>;
 	status = "okay";
 };
 
-// SER3
-// &uart6 {
-// 	pinctrl-0 = <&uart6m0_xfer>;
-// 	pinctrl-names = "default";
-// 	status = "okay";
-// };
+// SER3 (P140, P141)
+&uart4 {
+	pinctrl-0 = <&uart4m0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
 
 //==============================================================================
 // I2C
 //==============================================================================
 
-// I2C_PM
-&i2c5 {
-	pinctrl-0 = <&i2c5m4_xfer>;
-	status = "okay";
-};
-
-// I2C_GP
+// I2C_PM (P121, P122)
 &i2c3 {
-	pinctrl-0 = <&i2c3m3_xfer>;
+	pinctrl-0 = <&i2c3m0_xfer>;
 	status = "okay";
 };
 
-// I2C_LCD
+// I2C_GP (S48, S49)
 &i2c8 {
-	pinctrl-0 = <&i2c8m1_xfer>;
+	pinctrl-0 = <&i2c8m3_xfer>;
 	status = "okay";
 };
 
-// I2C_CAM0
+// I2C_LCD (S139, S140)
+&i2c6 {
+	pinctrl-0 = <&i2c6m0_xfer>;
+	status = "okay";
+};
+
+// I2C_CAM0 (S5, S7)
 &i2c7 {
 	pinctrl-0 = <&i2c7m0_xfer>;
 	status = "okay";
 };
 
-// I2C_CAM1
-// i2c1 used to control vdd_npu_s0
-// &i2c1 {
-// 	pinctrl-0 = <&i2c1m4_xfer>;
-// 	status = "okay";
-// };
+// I2C_CAM1 (S1, S2)
+&i2c5 {
+	pinctrl-0 = <&i2c5m1_xfer>;
+	status = "okay";
+};
 
 //==============================================================================
 // SPI
