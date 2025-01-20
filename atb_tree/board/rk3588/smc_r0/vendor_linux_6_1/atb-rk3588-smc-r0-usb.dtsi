@@ -7,7 +7,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&usb20_power_pin>;
 		regulator-name = "usb20_power";
-		power-active-low;
+		enable-active-low;
 		regulator-always-on;
 		regulator-boot-on;
 	};
@@ -18,7 +18,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&usb30_power_pin>;
 		regulator-name = "usb30_power";
-		power-active-low;
+		enable-active-low;
 		regulator-always-on;
 		regulator-boot-on;
 	};
