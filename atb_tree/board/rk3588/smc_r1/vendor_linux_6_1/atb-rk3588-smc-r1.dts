@@ -38,18 +38,20 @@
 		stdout-path = "serial0:115200n8";
 	};
 
-	#ifdef ENABLE_EMMC_DISABLE_QSPI
 	emmc_qspi_mux: emmc-qspi-mux {
 		regulator-boot-on;
 		regulator-always-on;
 		compatible = "regulator-fixed";
 		regulator-name = "emmc_qspi_mux";
-		pinctrl-names = "default";
-		pinctrl-0 = <&emmc_qspi_mux_pin>;
+
+	#ifdef ENABLE_EMMC_DISABLE_QSPI
 		gpio = <&gpio1 RK_PB0 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
-	};
+	#else
+		gpio = <&gpio1 RK_PB0 GPIO_ACTIVE_LOW>;
+		enable-active-low;
 	#endif
+	};
 };
 
 // console
@@ -145,12 +147,4 @@
 &saradc {
 	status = "okay";
 	vref-supply = <&vcc_1v8_s0>;
-};
-
-&pinctrl {
-	mux {
-		emmc_qspi_mux_pin: emmc-qspi-mux-pin {
-			rockchip,pins = <1 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
-	};
 };
