@@ -1,0 +1,65 @@
+#include <dt-bindings/display/rockchip_vop.h>
+#include <dt-bindings/display/media-bus-format.h>
+
+//==============================================================================
+// VOP
+
+&vop {
+	status = "okay";
+	vop-supply = <&vdd_logic>;
+	assigned-clocks = <&cru DCLK_VOP0>, <&cru DCLK_VOP1>, <&cru DCLK_VOP2>;
+	assigned-clock-parents = <&pmucru PLL_HPLL>, <&cru PLL_VPLL>, <&cru PLL_GPLL>;
+};
+
+&vop_mmu {
+	status = "okay";
+};
+
+//==============================================================================
+// DisplayPort
+
+/ {
+	edp_sound: edp-sound {
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "rockchip,edp";
+		status = "okay";
+
+		simple-audio-card,cpu {
+			sound-dai = <&spdif_8ch>;
+		};
+		simple-audio-card,codec {
+			sound-dai = <&edp>;
+		};
+	};
+};
+
+&edp {
+	hpd-gpios = <&gpio0 RK_PC2 GPIO_ACTIVE_HIGH>;
+	status = "okay";
+};
+
+&edp_phy {
+	status = "okay";
+};
+
+&edp_in_vp0 {
+	status = "disabled";
+};
+
+&edp_in_vp1 {
+	status = "okay";
+};
+
+&route_edp {
+	status = "okay";
+	connect = <&vp1_out_edp>;
+};
+
+&edp_sound {
+	status = "okay";
+};
+
+&spdif_8ch {
+	// edp sound
+	status = "okay";
+};

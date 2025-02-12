@@ -82,13 +82,13 @@
 	};
 };
 
-&lvds0_in_vp1 {
+&lvds0_in_vp2 {
 	status = "okay";
 };
 
 &route_lvds {
 	status = "okay";
-	connect = <&vp1_out_lvds>;
+	connect = <&vp2_out_lvds>;
 };
 
 &video_phy0 {

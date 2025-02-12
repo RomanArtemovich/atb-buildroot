@@ -1,0 +1,31 @@
+BR2_aarch64=y
+BR2_cortex_a55=y
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_ROOTFS_PRE_BUILD_SCRIPT="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/prepare_uboot_tpl.sh"
+BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/common/generate_image.sh"
+BR2_ROOTFS_POST_SCRIPT_ARGS="1024"
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-6.1.92.tar.gz"
+BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
+BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/kernel.config"
+BR2_LINUX_KERNEL_DTS_SUPPORT=y
+BR2_LINUX_KERNEL_CUSTOM_DTS_PATH="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3-connectivity.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3-ethernet.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3-i2s-sound.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3-pcie.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3-power.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3-usb.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3-video.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3-wireless.dtsi $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/smc_r3/mainline_linux_6_1/atb-rk3568-smc-r3.dts"
+BR2_TARGET_ROOTFS_CPIO=y
+BR2_TARGET_ROOTFS_CPIO_GZIP=y
+BR2_TARGET_ROOTFS_EXT2=y
+BR2_TARGET_ROOTFS_EXT2_LABEL="busybox"
+BR2_TARGET_ROOTFS_EXT2_SIZE="50M"
+# BR2_TARGET_ROOTFS_TAR is not set
+BR2_TARGET_UBOOT=y
+BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y
+BR2_TARGET_UBOOT_CUSTOM_GIT=y
+BR2_TARGET_UBOOT_CUSTOM_REPO_URL="https://git.atb-e.ru/cpu_soft/u-boot.git"
+BR2_TARGET_UBOOT_CUSTOM_REPO_VERSION="v2024.10.atb-r4"
+BR2_TARGET_UBOOT_BOARD_DEFCONFIG="atb_rk3568_smc_r3"
+BR2_TARGET_UBOOT_NEEDS_PYELFTOOLS=y
+# BR2_TARGET_UBOOT_FORMAT_BIN is not set
+BR2_TARGET_UBOOT_FORMAT_CUSTOM=y
+BR2_TARGET_UBOOT_FORMAT_CUSTOM_NAME="idbloader.img u-boot.itb"
+BR2_TARGET_UBOOT_CUSTOM_MAKEOPTS="BL31=$(BINARIES_DIR)/bl31.elf ROCKCHIP_TPL=$(BINARIES_DIR)/tpl.bin"
+BR2_PACKAGE_HOST_GENIMAGE=y

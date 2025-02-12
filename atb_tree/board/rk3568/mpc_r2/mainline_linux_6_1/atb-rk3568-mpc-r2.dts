@@ -109,6 +109,18 @@
 	};
 };
 
+&i2c1 {
+	pinctrl-0 = <&i2c1_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2m0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
 &i2c3 {
 	pinctrl-0 = <&i2c3m0_xfer>;
 	pinctrl-names = "default";
