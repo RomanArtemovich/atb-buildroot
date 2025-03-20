@@ -99,17 +99,18 @@
 };
 
 &i2c0 {
-	bmc_cmd@5e {
-		compatible = "atmel,24c128";
+	bmc_cmd_data@5e {
+		compatible = "atmel,24c512";
 		reg = <0x5e>;
-		size = <128>;
 		pagesize = <128>;
+		size = <1024>;
 	};
+
 	bmc_dfu@5f {
-		compatible = "atmel,24c128";
+		compatible = "atmel,24c512";
 		reg = <0x5f>;
 		pagesize = <128>;
-		size = <32768>;
+		size = <65535>;
 	};
 };
 
