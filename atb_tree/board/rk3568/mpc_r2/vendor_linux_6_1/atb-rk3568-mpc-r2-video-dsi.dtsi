@@ -164,3 +164,34 @@
 };
 
 //==============================================================================
+// Touchscreen
+&spi3 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi3m1_pins &spi3m1_cs0>;
+	num-cs = <1>;
+
+	touchscreen: tsc2046@0 {
+		compatible = "ti,tsc2046";
+		reg = <0>;
+		vcc-supply = <&vcc3v3_sys>;
+		spi-max-frequency = <100000>;
+
+		interrupt-parent = <&gpio1>;
+		interrupts = <RK_PB3 IRQ_TYPE_LEVEL_LOW>;
+		pendown-gpio = <&gpio1 RK_PB3 IRQ_TYPE_LEVEL_LOW>;
+
+		ti,x-min = /bits/ 16 <0>;
+		ti,x-max = /bits/ 16 <4000>;
+		ti,y-min = /bits/ 16 <0>;
+		ti,y-max = /bits/ 16 <4000>;
+		ti,x-plate-ohms = /bits/ 16 <100>;
+		ti,pressure-max = /bits/ 16 <255>;
+
+		touchscreen-inverted-x;
+		touchscreen-inverted-y;
+		wakeup-source;
+	};
+};
+
+//==============================================================================
