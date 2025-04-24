@@ -118,6 +118,32 @@
 	pinctrl-0 = <&i2c1_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
+
+	// MPC-U Modules
+	dio_cmd@4e {
+		compatible = "atmel,24c512";
+		reg = <0x4e>;
+		size = <256>;
+		pagesize = <256>;
+	};
+	dio_dfu@4f {
+		compatible = "atmel,24c512";
+		reg = <0x4f>;
+		size = <65536>;
+		pagesize = <256>;
+	};
+	ai_cmd@6e {
+		compatible = "atmel,24c512";
+		reg = <0x6e>;
+		size = <256>;
+		pagesize = <256>;
+	};
+	ai_dfu@6f {
+		compatible = "atmel,24c512";
+		reg = <0x6f>;
+		size = <65536>;
+		pagesize = <256>;
+	};
 };
 
 &i2c2 {
