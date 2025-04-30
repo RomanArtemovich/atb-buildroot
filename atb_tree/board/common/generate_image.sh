@@ -31,13 +31,13 @@ MENU TITLE Boot menu
 LABEL busybox
     MENU LABEL busybox
     kernel /Image
-    fdt /dtb
+    fdtdir /dtb
     append root=PARTUUID=$BUSYBOX_PARTUUID rootfstype=ext4 rw rootwait
 
 LABEL Debian
     MENU LABEL Debian
     kernel /Image
-    fdt /dtb
+    fdtdir /dtb
     append root=PARTUUID=$DEBIAN_PARTUUID rootfstype=ext4 rw rootwait
 "
 
@@ -113,6 +113,7 @@ rm   -rf $BINARIES_DIR/tmp
 mkdir -p $BINARIES_DIR/tmp/rootpath \
          $BINARIES_DIR/tmp/tmppath \
          $BINARIES_DIR/tmp/rootfs \
+         $BINARIES_DIR/tmp/inputpath/dtb/atb \
          $BINARIES_DIR/tmp/inputpath/extlinux
 
 ################################################################################
@@ -122,7 +123,7 @@ printf "$EXTLINUX_TEMPLATE" > $BINARIES_DIR/tmp/inputpath/extlinux/extlinux.conf
 
 ################################################################################
 # Copy files
-cp $BINARIES_DIR/*.dtb $BINARIES_DIR/tmp/inputpath/dtb
+cp $BINARIES_DIR/*.dtb $BINARIES_DIR/tmp/inputpath/dtb/atb/
 cp $BINARIES_DIR/idbloader.img $BINARIES_DIR/tmp/inputpath/
 cp $BINARIES_DIR/u-boot.itb $BINARIES_DIR/tmp/inputpath/
 cp $BINARIES_DIR/Image $BINARIES_DIR/tmp/inputpath/
