@@ -98,4 +98,18 @@
 		#clock-cells = <0>;
 		clock-output-names = "rtc_32khz";
 	};
+
+	bmc_cmd_data@5e {
+		compatible = "atmel,24c512";
+		reg = <0x5e>;
+		pagesize = <128>;
+		size = <1024>;
+	};
+
+	bmc_dfu@5f {
+		compatible = "atmel,24c512";
+		reg = <0x5f>;
+		pagesize = <128>;
+		size = <65535>;
+	};
 };
