@@ -7,7 +7,7 @@ BR2_ROOTFS_POST_SCRIPT_ARGS="1024"
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="https://github.com/Joshua-Riek/linux-rockchip/archive/refs/tags/Ubuntu-rockchip-6.1.0-1025.25.tar.gz"
-BR2_LINUX_KERNEL_PATCH="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/vendor_linux_6_1/patch/sdhci-of-dwcmshc.patch $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/vendor_linux_6_1/patch/touchscreen-tsc2007.patch $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/vendor_linux_6_1/patch/pmic-rk808.patch"
+BR2_LINUX_KERNEL_PATCH="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/vendor_linux_6_1/patch/sdhci-of-dwcmshc.patch $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/vendor_linux_6_1/patch/touchscreen-tsc2007.patch $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/vendor_linux_6_1/patch/pmic-rk808.patch $(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/vendor_linux_6_1/patch/fix_mmap.patch"
 BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/rk3568/mpc_r2/vendor_linux_6_1/kernel.config"
 BR2_LINUX_KERNEL_DTS_SUPPORT=y
@@ -22,7 +22,7 @@ BR2_TARGET_UBOOT=y
 BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y
 BR2_TARGET_UBOOT_CUSTOM_GIT=y
 BR2_TARGET_UBOOT_CUSTOM_REPO_URL="https://git.atb-e.ru/cpu_soft/u-boot.git"
-BR2_TARGET_UBOOT_CUSTOM_REPO_VERSION="v2024.10.atb-r5"
+BR2_TARGET_UBOOT_CUSTOM_REPO_VERSION="v2025.04.atb-r6"
 BR2_TARGET_UBOOT_BOARD_DEFCONFIG="atb_rk3568_mpc_r2"
 BR2_TARGET_UBOOT_NEEDS_PYELFTOOLS=y
 # BR2_TARGET_UBOOT_FORMAT_BIN is not set

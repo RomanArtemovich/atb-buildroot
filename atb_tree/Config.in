@@ -1,0 +1,3 @@
+menu "ATB packages"
+    source "$BR2_EXTERNAL_ATB_TREE_PATH/package/atb_panel_simple_dsi/Config.in"
+endmenu
