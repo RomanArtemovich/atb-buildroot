@@ -1,0 +1,5 @@
+config BR2_PACKAGE_ATB_PANEL_SIMPLE_DSI
+    bool "atb-panel-simple-dsi driver"
+    depends on BR2_LINUX_KERNEL
+    help
+        specific panel-simple driver
