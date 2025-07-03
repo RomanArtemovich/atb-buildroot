@@ -1,0 +1,150 @@
+/dts-v1/;
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+
+#include "rockchip/rk3588.dtsi"
+#include "atb-rk3588-smc-r1-power.dtsi"
+#include "atb-rk3588-smc-r1-soc-systems.dtsi"
+// #include "atb-rk3588-smc-r1-connectivity.dtsi"
+#include "atb-rk3588-smc-r1-ethernet.dtsi"
+// #include "atb-rk3588-smc-r1-i2s-sound.dtsi"
+// #include "atb-rk3588-smc-r1-pcie.dtsi"
+// #include "atb-rk3588-smc-r1-usb.dtsi"
+// #include "atb-rk3588-smc-r1-video.dtsi"
+// #include "atb-rk3588-smc-r1-csi-camera.dtsi"
+
+
+#define ENABLE_EMMC_DISABLE_QSPI
+
+/ {
+	model = "atb-rk3588-smc-r1,vendor_linux_6_1";
+	compatible = "rockchip,rk3588";
+
+	aliases {
+		ethernet0 = &gmac0;
+		ethernet1 = &gmac1;
+		mmc0 = &sdhci;
+		mmc1 = &sdmmc;
+
+		serial0 = &uart2;
+		serial1 = &uart0;
+		serial2 = &uart1;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	emmc_qspi_mux: emmc-qspi-mux {
+		regulator-boot-on;
+		regulator-always-on;
+		compatible = "regulator-fixed";
+		regulator-name = "emmc_qspi_mux";
+
+	#ifdef ENABLE_EMMC_DISABLE_QSPI
+		gpio = <&gpio1 RK_PB0 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	#else
+		gpio = <&gpio1 RK_PB0 GPIO_ACTIVE_LOW>;
+		enable-active-low;
+	#endif
+	};
+};
+
+// console
+&uart2 {
+	pinctrl-0 = <&uart2m0_xfer>;
+	status = "okay";
+};
+
+#ifdef ENABLE_EMMC_DISABLE_QSPI
+// EMMC
+&sdhci {
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	non-removable;
+	vmmc-supply = <&vcc_3v3_s0>;
+	vqmmc-supply = <&vcc_1v8_s0>;
+	status = "okay";
+};
+#else
+// QSPI
+&sfc {
+	pinctrl-names = "default";
+	pinctrl-0 = <&fspim0_pins>;
+	status = "okay";
+
+	flash@0 {
+		compatible = "winbond,w25q128fw", "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <24000000>;
+	};
+};
+#endif
+
+// SD Card
+&sdmmc {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+	disable-wp;
+	no-1-8-v;
+	vmmc-supply = <&vcc_3v3_s0>;
+	vqmmc-supply = <&vccio_sd_s0>;
+	status = "okay";
+};
+
+&i2c0 {
+	bmc_cmd_data@5e {
+		compatible = "atmel,24c512";
+		reg = <0x5e>;
+		pagesize = <128>;
+		size = <1024>;
+	};
+
+	bmc_dfu@5f {
+		compatible = "atmel,24c512";
+		reg = <0x5f>;
+		pagesize = <128>;
+		size = <65535>;
+	};
+};
+
+&i2c8 {
+	eeprom@50 {
+		compatible = "atmel,24c16";
+		reg = <0x50>;
+	};
+};
+
+&i2c4 {
+	status = "okay";
+	pinctrl-0 = <&i2c4m2_xfer>;
+
+	// D12
+	pcf8563: rtc@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
+	};
+
+	// D30
+	tca9534: gpio@20 {
+		compatible = "nxp,pca9534";
+		reg = <0x20>;
+		gpio-controller;
+		#gpio-cells = <2>;
+
+		gpio-line-names =
+			"", "GPIO12", "GPIO13", "", "", "", "", "";
+	};
+};
+
+&saradc {
+	status = "okay";
+	vref-supply = <&vcc_1v8_s0>;
+};
