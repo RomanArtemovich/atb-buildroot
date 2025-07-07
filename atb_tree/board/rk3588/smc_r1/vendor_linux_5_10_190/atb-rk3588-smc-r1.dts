@@ -13,7 +13,7 @@
 // #include "atb-rk3588-smc-r1-i2s-sound.dtsi"
 #include "atb-rk3588-smc-r1-pcie.dtsi"
 #include "atb-rk3588-smc-r1-usb.dtsi"
-// #include "atb-rk3588-smc-r1-video.dtsi"
+#include "atb-rk3588-smc-r1-video.dtsi"
 // #include "atb-rk3588-smc-r1-csi-camera.dtsi"
 
 
