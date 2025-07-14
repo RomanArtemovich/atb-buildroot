@@ -49,9 +49,7 @@
 &hdmi1 {
 	status = "okay";
 	pinctrl-names = "default";
-	// pinctrl-0 = <&hdmim0_tx1_hpd &hdmim1_tx1_scl &hdmim1_tx1_sda>;
-	// HDMI I2C - connected via bad multiplexer
-	pinctrl-0 = <&hdmim0_tx1_hpd>;
+	pinctrl-0 = <&hdmim0_tx1_hpd &hdmim0_tx1_scl &hdmim0_tx1_sda>;
 	cec-enable = "false";
 };
 //--------------------------------------
@@ -83,12 +81,6 @@
 
 &hdptxphy_hdmi1 {
 	status = "okay";
-};
-
-&route_hdmi1 {
-	status = "okay";
-	force-output;
-	connect = <&vp2_out_hdmi1>;
 };
 
 //==============================================================================
@@ -161,11 +153,4 @@
 
 &spdif_tx3 {
 	status = "okay";
-};
-
-
-&route_edp0 {
-	status = "okay";
-	force-output;
-	connect = <&vp0_out_edp0>;
 };
