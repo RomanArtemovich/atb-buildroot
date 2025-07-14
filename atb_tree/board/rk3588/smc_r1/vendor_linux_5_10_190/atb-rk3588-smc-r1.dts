@@ -8,7 +8,7 @@
 #include "rockchip/rk3588.dtsi"
 #include "atb-rk3588-smc-r1-power.dtsi"
 #include "atb-rk3588-smc-r1-soc-systems.dtsi"
-// #include "atb-rk3588-smc-r1-connectivity.dtsi"
+#include "atb-rk3588-smc-r1-connectivity.dtsi"
 #include "atb-rk3588-smc-r1-ethernet.dtsi"
 // #include "atb-rk3588-smc-r1-i2s-sound.dtsi"
 #include "atb-rk3588-smc-r1-pcie.dtsi"
@@ -20,7 +20,7 @@
 #define ENABLE_EMMC_DISABLE_QSPI
 
 / {
-	model = "atb-rk3588-smc-r1,vendor_linux_6_1";
+	model = "atb-rk3588-smc-r1,vendor_alt_linux_5_10_190";
 	compatible = "rockchip,rk3588";
 
 	aliases {

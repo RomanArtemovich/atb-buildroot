@@ -82,11 +82,6 @@
 	status = "okay";
 };
 
-&route_hdmi1 {
-	status = "okay";
-	connect = <&vp2_out_hdmi1>;
-};
-
 //==============================================================================
 // EDP 0
 //==============================================================================
@@ -121,7 +116,6 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&hdmim0_tx0_hpd>;
-	hpd-gpios = <&gpio1 RK_PA5 GPIO_ACTIVE_HIGH>;
 	#sound-dai-cells = <1>;
 
 	ports {
@@ -157,10 +151,4 @@
 
 &spdif_tx3 {
 	status = "okay";
-};
-
-
-&route_edp0 {
-	status = "okay";
-	connect = <&vp0_out_edp0>;
 };
