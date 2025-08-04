@@ -17,7 +17,7 @@ TARGETS += atb_rk3568_smc_r3_vendor_linux_6_1
 # RK3588 SMC
 TARGETS += atb_rk3588_smc_r0_vendor_linux_6_1
 TARGETS += atb_rk3588_smc_r1_vendor_linux_6_1
-TARGETS += atb_rk3588_smc_r1_vendor_linux_5_10_190
+TARGETS += atb_rk3588_smc_r1_vendor_linux_5_10_190_alt
 
 ################################################################################
 # default make goal
