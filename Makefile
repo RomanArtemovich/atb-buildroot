@@ -7,6 +7,7 @@ TARGETS += atb_rk3568_mpc_r2_mainline_linux_6_1
 TARGETS += atb_rk3568_mpc_r2_vendor_linux_6_1
 TARGETS += atb_rk3568_mpc_r2_vendor_linux_5_10
 TARGETS += atb_rk3568_mpc_r2_vendor_linux_5_10_190_alt
+TARGETS += atb_rk3568_mpc_panel_vendor_linux_6_1
 
 # RK3568 SMC
 TARGETS += atb_rk3568_smc_r2_mainline_linux_6_1
