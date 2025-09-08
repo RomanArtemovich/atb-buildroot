@@ -37,6 +37,12 @@ atb_rk3568_mpc_r2_vendor_linux_6_1:
 atb_rk3568_mpc_r2_vendor_linux_5_10:
   extends: .common
 
+atb_rk3568_mpc_r2_vendor_linux_5_10_190_alt:
+  extends: .common
+
+atb_rk3568_mpc_panel_vendor_linux_6_1:
+  extends: .common
+
 ################################################################################
 # RK3568 SMC
 atb_rk3568_smc_r2_mainline_linux_6_1:
@@ -57,4 +63,7 @@ atb_rk3588_smc_r0_vendor_linux_6_1:
   extends: .common
 
 atb_rk3588_smc_r1_vendor_linux_6_1:
+  extends: .common
+
+atb_rk3588_smc_r1_vendor_linux_5_10_190_alt:
   extends: .common
