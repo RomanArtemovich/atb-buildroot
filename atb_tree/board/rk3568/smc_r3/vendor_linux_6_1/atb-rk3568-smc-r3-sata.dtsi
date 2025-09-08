@@ -46,12 +46,9 @@
 	status = "okay";
 };
 
-&usbdrd30 {
-	status = "disabled";
-};
-
 &usbdrd_dwc3 {
-	status = "disabled";
+	phys = <&u2phy0_otg>;
+	phy-names = "usb2-phy";
 };
 
 #endif
@@ -68,12 +65,9 @@
 	status = "okay";
 };
 
-&usbhost30 {
-	status = "disabled";
-};
-
 &usbhost_dwc3 {
-	status = "disabled";
+	phys = <&u2phy0_host>;
+	phy-names = "usb2-phy";
 };
 
 #endif

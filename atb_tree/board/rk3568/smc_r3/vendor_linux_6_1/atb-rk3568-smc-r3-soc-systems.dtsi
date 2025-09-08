@@ -1,6 +1,24 @@
 #include <dt-bindings/display/rockchip_vop.h>
 
 //==============================================================================
+// CPU
+&cpu0 {
+	cpu-supply = <&vdd_cpu>;
+};
+
+&cpu1 {
+	cpu-supply = <&vdd_cpu>;
+};
+
+&cpu2 {
+	cpu-supply = <&vdd_cpu>;
+};
+
+&cpu3 {
+	cpu-supply = <&vdd_cpu>;
+};
+
+//==============================================================================
 // GPU
 &gpu {
 	mali-supply = <&vdd_gpu>;

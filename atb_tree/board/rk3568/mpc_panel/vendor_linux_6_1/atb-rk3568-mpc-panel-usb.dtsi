@@ -1,0 +1,44 @@
+/{
+	usb_otg_power: usb-otg-switch {
+		compatible = "regulator-fixed";
+		gpio = <&gpio0 RK_PA5 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb_otg_power_en>;
+		regulator-name = "usb_otg_power";
+		vin-supply = <&vcc5v0_sys>;
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+};
+
+&pinctrl {
+	usb {
+		usb_otg_power_en: usb_otg_power_en {
+			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+&combphy0_us {
+	phy-supply = <&usb_otg_power>;
+	status = "okay";
+};
+
+&usb2phy0 {
+	phy-supply = <&usb_otg_power>;
+	status = "okay";
+};
+
+&u2phy0_otg {
+	status = "okay";
+};
+
+&usbdrd30 {
+	status = "okay";
+};
+
+&usbdrd_dwc3 {
+	dr_mode = "host";
+	status = "okay";
+};

@@ -1,0 +1,121 @@
+/dts-v1/;
+#include "rockchip/rk3568.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+#include "atb-rk3568-mpc-panel-power.dtsi"
+#include "atb-rk3568-mpc-panel-soc-systems.dtsi"
+#include "atb-rk3568-mpc-panel-usb.dtsi"
+#include "atb-rk3568-mpc-panel-video-dsi.dtsi"
+#include "atb-rk3568-mpc-panel-pcie.dtsi"
+
+/ {
+	model = "atb-rk3568-mpc-panel,vendor_linux_6_1";
+	compatible = "rockchip,rk3568";
+
+	aliases {
+		ethernet0 = &rtl8125b;
+
+		mmc0 = &sdhci;
+		mmc1 = &sdmmc0;
+		mmc2 = &sdmmc1;
+		mmc3 = &sdmmc2;
+
+		serial0 = &uart2; // console UART
+		serial1 = &uart0;
+		serial2 = &uart1;
+	};
+
+	chosen: chosen {
+		stdout-path = "serial0:115200n8";
+	};
+};
+
+// console
+&uart2 {
+	status = "okay";
+};
+
+// GPS
+&uart0 {
+	status = "okay";
+};
+
+// EMMC
+&sdhci {
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	non-removable;
+	pinctrl-names = "default";
+	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
+	vmmc-supply = <&vcc3v3_sd>;
+	vqmmc-supply = <&vcc_1v8>;
+	status = "okay";
+};
+
+// SD Card
+&sdmmc0 {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+	disable-wp;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
+	no-1-8-v;
+	vmmc-supply = <&vcc3v3_sd>;
+	vqmmc-supply = <&vccio_sd>;
+	status = "okay";
+};
+
+// QSPI
+&sfc {
+	pinctrl-names = "default";
+	pinctrl-0 = <&fspi_pins>;
+	status = "okay";
+
+	// Flash - D26
+	flash@0 {
+		compatible = "winbond,w25q128fw", "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <24000000>;
+	};
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2m0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&i2c3 {
+	pinctrl-0 = <&i2c3m0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	// EEPROM - D28
+	eeprom@50 {
+		compatible = "atmel,24c08";
+		reg = <0x50>;
+		pagesize = <16>;
+	};
+};
+
+&i2c5 {
+	pinctrl-0 = <&i2c5m0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	// D18
+	hym8563: rtc@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
+	};
+};
+
+&saradc {
+	vref-supply = <&vcca_1v8>;
+	status = "okay";
+};
