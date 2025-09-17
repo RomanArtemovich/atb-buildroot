@@ -126,7 +126,7 @@
 
 	// D12
 	pcf8563: rtc@51 {
-		compatible = "nxp,pcf8563";
+		compatible = "haoyu,hym8563", "nxp,pcf8563";
 		reg = <0x51>;
 		#clock-cells = <0>;
 		clock-output-names = "rtc_32khz";
