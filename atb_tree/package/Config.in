@@ -1,0 +1,13 @@
+menu "ATB Packages"
+
+	config BR2_PACKAGE_EXT_ATB
+		bool "ATB: enable external packages"
+		help
+		Allow running external shell scripts during Linux kernel build.
+		Provide space-separated script lists below. Scripts must be executable.
+
+	if BR2_PACKAGE_EXT_ATB
+		source "$BR2_EXTERNAL_ATB_TREE_PATH/package/atb_panel_simple_dsi/Config.in"
+	endif
+
+endmenu

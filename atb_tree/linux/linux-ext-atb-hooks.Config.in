@@ -1,0 +1,30 @@
+config BR2_LINUX_KERNEL_EXT_ATB_HOOKS
+	bool "ATB: external shell hooks for Linux build"
+	help
+	  Allow running external shell scripts during Linux kernel build.
+	  Provide space-separated script lists below. Scripts must be executable.
+
+if BR2_LINUX_KERNEL_EXT_ATB_HOOKS
+
+config BR2_LINUX_KERNEL_EXT_ATB_PREPARE_SCRIPTS
+	string "Scripts (space-separated) for PREPARE_KERNEL stage"
+	help
+	  Executed after kernel source extraction and before patches are applied.
+	  Example: $(BR2_EXTERNAL_ATB_TREE_PATH)/scripts/linux_prepare.sh
+
+config BR2_LINUX_KERNEL_EXT_ATB_POST_PATCH_SCRIPTS
+	string "Scripts (space-separated) for POST_PATCH stage"
+	help
+	  Executed after kernel patches are applied.
+
+config BR2_LINUX_KERNEL_EXT_ATB_PRE_BUILD_SCRIPTS
+	string "Scripts (space-separated) for PRE_BUILD stage"
+	help
+	  Executed right before building the kernel (all/Image/dtbs).
+
+config BR2_LINUX_KERNEL_EXT_ATB_POST_BUILD_SCRIPTS
+	string "Scripts (space-separated) for POST_BUILD stage"
+	help
+	  Executed immediately after building the kernel and DTBs.
+
+endif

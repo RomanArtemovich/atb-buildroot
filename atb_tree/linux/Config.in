@@ -1,0 +1,5 @@
+menu "Linux Kernel Extensions (ATB)"
+
+source "$BR2_EXTERNAL_ATB_TREE_PATH/linux/linux-ext-atb-hooks.Config.in"
+
+endmenu
