@@ -1,6 +1,6 @@
 
 CONTAINER_NAME := atb-buildroot
-BUILDROOT := buildroot-2024.02.6
+BUILDROOT := buildroot-2025.02.6
 
 # RK3568 MPC
 TARGETS += atb_rk3568_mpc_r2_mainline_linux_6_1
@@ -41,7 +41,11 @@ $(TARGETS):
 	tar -xf $(BUILDROOT).tar.gz
 	mkdir -p output/$@
 
-	docker build --tag $(CONTAINER_NAME) .
+	docker build \
+		--build-arg UID=$(shell id -u) \
+		--build-arg GID=$(shell id -g) \
+		--tag $(CONTAINER_NAME) .
+
 	docker run --interactive --tty \
 		--hostname $(CONTAINER_NAME) \
 		--workdir /build/output \
