@@ -1,6 +1,8 @@
 #!/bin/bash
 
-SRC_DIR=${BR2_EXTERNAL_ATB_TREE_PATH}/board/rk3568/mpc_r2/mainline_linux
+DTB_FILE="atb-rk3568-smc-r3.dtb"
+
+SRC_DIR=${BR2_EXTERNAL_ATB_TREE_PATH}/board/rk3568/smc_r3/mainline_linux
 DST_DIR=${BASE_DIR}/build/linux-custom/arch/arm64/boot/dts
 
 # Проверяем существование целевой директории
@@ -28,6 +30,6 @@ for file in $(find ${SRC_DIR} -type f -name "*.dts" -o -name "*.dtsi"); do
     ln -f -s "${file}" "${DST_DIR}/${filename}"
 done
 
-if ! grep -q "dtb-y += atb-rk3568-mpc-r2.dtb" "${DST_DIR}/Makefile"; then
-    echo "dtb-y += atb-rk3568-mpc-r2.dtb" >> "${DST_DIR}/Makefile"
+if ! grep -q "dtb-y += ${DTB_FILE}" "${DST_DIR}/Makefile"; then
+    echo "dtb-y += ${DTB_FILE}" >> "${DST_DIR}/Makefile"
 fi

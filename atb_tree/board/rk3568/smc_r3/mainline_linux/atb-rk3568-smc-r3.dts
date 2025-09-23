@@ -1,0 +1,136 @@
+/dts-v1/;
+#include "../rockchip/rk3568.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+#include "atb-rk3568-smc-r3-connectivity.dtsi"
+#include "atb-rk3568-smc-r3-power.dtsi"
+#include "atb-rk3568-smc-r3-ethernet.dtsi"
+#include "atb-rk3568-smc-r3-i2s-sound.dtsi"
+#include "atb-rk3568-smc-r3-usb.dtsi"
+#include "atb-rk3568-smc-r3-video.dtsi"
+#include "atb-rk3568-smc-r3-pcie.dtsi"
+#include "atb-rk3568-smc-r3-wireless.dtsi"
+
+/ {
+	model = "atb-rk3568-smc-r3,mainline_linux";
+	compatible = "rockchip,rk3568";
+
+	aliases {
+		ethernet0 = &gmac0;
+		ethernet1 = &gmac1;
+		mmc0 = &sdhci;
+		mmc1 = &sdmmc0;
+		mmc2 = &sdmmc1;
+		mmc3 = &sdmmc2;
+
+		serial0 = &uart2; // console UART
+		serial1 = &uart0;
+		serial2 = &uart1;
+	};
+
+	chosen: chosen {
+		stdout-path = "serial0:115200n8";
+	};
+};
+
+// console
+&uart2 {
+	status = "okay";
+};
+
+// EMMC
+&sdhci {
+	bus-width = <8>;
+	max-frequency = <200000000>;
+	non-removable;
+	pinctrl-names = "default";
+	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
+	vmmc-supply = <&vcc_3v3>;
+	vqmmc-supply = <&vcc_1v8>;
+	status = "okay";
+};
+
+// SD Card
+&sdmmc0 {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+	disable-wp;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
+	no-1-8-v;
+	vmmc-supply = <&vcc_3v3>;
+	vqmmc-supply = <&vccio_sd>;
+	status = "okay";
+};
+
+// QSPI
+&sfc {
+	pinctrl-names = "default";
+	pinctrl-0 = <&fspi_pins>;
+	status = "okay";
+
+	flash@0 {
+		compatible = "winbond,w25q128fw", "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <24000000>;
+	};
+};
+
+&saradc {
+	vref-supply = <&vcca_1v8>;
+	status = "okay";
+};
+
+&tsadc {
+	rockchip,hw-tshut-mode = <1>;
+	rockchip,hw-tshut-polarity = <0>;
+	status = "okay";
+};
+
+&i2c0 {
+	// D14
+	pcf8563: rtc@51 {
+		compatible = "haoyu,hym8563", "nxp,pcf8563";
+		reg = <0x51>;
+		#clock-cells = <0>;
+		clock-output-names = "rtc_32khz";
+	};
+
+	bmc_cmd_data@5e {
+		compatible = "atmel,24c512";
+		reg = <0x5e>;
+		pagesize = <128>;
+		size = <1024>;
+	};
+
+	bmc_dfu@5f {
+		compatible = "atmel,24c512";
+		reg = <0x5f>;
+		pagesize = <128>;
+		size = <65535>;
+	};
+};
+
+&gpu {
+	mali-supply = <&vdd_gpu>;
+	status = "okay";
+};
+
+&cpu0 {
+	cpu-supply = <&vdd_cpu>;
+};
+
+&cpu1 {
+	cpu-supply = <&vdd_cpu>;
+};
+
+&cpu2 {
+	cpu-supply = <&vdd_cpu>;
+};
+
+&cpu3 {
+	cpu-supply = <&vdd_cpu>;
+};
