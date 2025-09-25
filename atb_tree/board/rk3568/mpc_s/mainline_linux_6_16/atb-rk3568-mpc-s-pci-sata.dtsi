@@ -1,0 +1,64 @@
+//------------------------------------------------------------------------------
+// SATA
+//------------------------------------------------------------------------------
+
+&combphy0 {
+	status = "okay";
+};
+
+&sata0 {
+	status = "okay";
+};
+
+//------------------------------------------------------------------------------
+// PCI 2.0
+//------------------------------------------------------------------------------
+
+&combphy2 {
+	status = "okay";
+};
+
+&pcie2x1 {
+	vpcie3v3-supply = <&vcc3v3_sys>;
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie20m1_pins>;
+	reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_HIGH>;
+	status = "okay";
+};
+
+//------------------------------------------------------------------------------
+// PCI 3.0
+//------------------------------------------------------------------------------
+
+&pcie30phy {
+	data-lanes = <1 2>;
+	status = "okay";
+};
+
+// TODO: заменить pcie30x1m1_pins и pcie30x2m1_pins на gpio
+
+// Lane 0
+&pcie3x2 {
+	bifurcation;
+	num-lanes = <1>;
+	vpcie3v3-supply = <&vcc3v3_sys>;
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie30x2m1_pins>;
+	reset-gpios = <&gpio2 RK_PD6 GPIO_ACTIVE_HIGH>;
+	status = "okay";
+};
+
+// Lane 1
+&pcie3x1 {
+	bifurcation;
+	num-lanes = <1>;
+	vpcie3v3-supply = <&vcc3v3_sys>;
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie30x1m1_pins>;
+	reset-gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_HIGH>;
+
+	status = "okay";
+};
