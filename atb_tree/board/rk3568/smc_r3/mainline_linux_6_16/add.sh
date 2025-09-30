@@ -2,10 +2,15 @@
 
 DTB_FILE="atb-rk3568-smc-r3.dtb"
 
-SRC_DIR=${BR2_EXTERNAL_ATB_TREE_PATH}/board/rk3568/smc_r3/mainline_linux
+SRC_DIR=${BR2_EXTERNAL_ATB_TREE_PATH}/board/rk3568/smc_r3/mainline_linux_6_16
 DST_DIR=${BASE_DIR}/build/linux-custom/arch/arm64/boot/dts
 
-# Проверяем существование целевой директории
+# Проверяем существование директорий
+if [ ! -d "${SRC_DIR}" ]; then
+    echo "Ошибка: Директория ${SRC_DIR} не существует"
+    exit 1
+fi
+
 if [ ! -d "${DST_DIR}" ]; then
     echo "Ошибка: Директория ${DST_DIR} не существует"
     exit 1

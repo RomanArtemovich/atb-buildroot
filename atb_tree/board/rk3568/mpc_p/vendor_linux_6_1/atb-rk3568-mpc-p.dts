@@ -1,25 +1,22 @@
 /dts-v1/;
-#include "../rockchip/rk3568.dtsi"
+#include "rockchip/rk3568.dtsi"
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/leds/common.h>
 #include <dt-bindings/pinctrl/rockchip.h>
 
-#include "atb-rk3568-smc-r3-connectivity.dtsi"
-#include "atb-rk3568-smc-r3-power.dtsi"
-#include "atb-rk3568-smc-r3-ethernet.dtsi"
-#include "atb-rk3568-smc-r3-i2s-sound.dtsi"
-#include "atb-rk3568-smc-r3-usb.dtsi"
-#include "atb-rk3568-smc-r3-video.dtsi"
-#include "atb-rk3568-smc-r3-pcie.dtsi"
-#include "atb-rk3568-smc-r3-wireless.dtsi"
+#include "atb-rk3568-mpc-p-power.dtsi"
+#include "atb-rk3568-mpc-p-soc-systems.dtsi"
+#include "atb-rk3568-mpc-p-usb.dtsi"
+#include "atb-rk3568-mpc-p-video-dsi.dtsi"
+#include "atb-rk3568-mpc-p-pcie.dtsi"
 
 / {
-	model = "atb-rk3568-smc-r3,mainline_linux";
+	model = "atb-rk3568-mpc-p,vendor_linux_6_1";
 	compatible = "rockchip,rk3568";
 
 	aliases {
-		ethernet0 = &gmac0;
-		ethernet1 = &gmac1;
+		ethernet0 = &rtl8125b;
+
 		mmc0 = &sdhci;
 		mmc1 = &sdmmc0;
 		mmc2 = &sdmmc1;
@@ -40,6 +37,11 @@
 	status = "okay";
 };
 
+// GPS
+&uart0 {
+	status = "okay";
+};
+
 // EMMC
 &sdhci {
 	bus-width = <8>;
@@ -47,7 +49,7 @@
 	non-removable;
 	pinctrl-names = "default";
 	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
-	vmmc-supply = <&vcc_3v3>;
+	vmmc-supply = <&vcc3v3_sd>;
 	vqmmc-supply = <&vcc_1v8>;
 	status = "okay";
 };
@@ -61,7 +63,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
 	no-1-8-v;
-	vmmc-supply = <&vcc_3v3>;
+	vmmc-supply = <&vcc3v3_sd>;
 	vqmmc-supply = <&vccio_sd>;
 	status = "okay";
 };
@@ -72,6 +74,7 @@
 	pinctrl-0 = <&fspi_pins>;
 	status = "okay";
 
+	// Flash - D26
 	flash@0 {
 		compatible = "winbond,w25q128fw", "jedec,spi-nor";
 		reg = <0>;
@@ -79,58 +82,40 @@
 	};
 };
 
-&saradc {
-	vref-supply = <&vcca_1v8>;
+&i2c2 {
+	pinctrl-0 = <&i2c2m0_xfer>;
+	pinctrl-names = "default";
 	status = "okay";
 };
 
-&tsadc {
-	rockchip,hw-tshut-mode = <1>;
-	rockchip,hw-tshut-polarity = <0>;
+&i2c3 {
+	pinctrl-0 = <&i2c3m0_xfer>;
+	pinctrl-names = "default";
 	status = "okay";
+
+	// EEPROM - D28
+	eeprom@50 {
+		compatible = "atmel,24c08";
+		reg = <0x50>;
+		pagesize = <16>;
+	};
 };
 
-&i2c0 {
-	// D14
-	pcf8563: rtc@51 {
+&i2c5 {
+	pinctrl-0 = <&i2c5m0_xfer>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	// D18
+	hym8563: rtc@51 {
 		compatible = "haoyu,hym8563", "nxp,pcf8563";
 		reg = <0x51>;
 		#clock-cells = <0>;
 		clock-output-names = "rtc_32khz";
 	};
-
-	bmc_cmd_data@5e {
-		compatible = "atmel,24c512";
-		reg = <0x5e>;
-		pagesize = <128>;
-		size = <1024>;
-	};
-
-	bmc_dfu@5f {
-		compatible = "atmel,24c512";
-		reg = <0x5f>;
-		pagesize = <128>;
-		size = <65535>;
-	};
 };
 
-&gpu {
-	mali-supply = <&vdd_gpu>;
+&saradc {
+	vref-supply = <&vcca_1v8>;
 	status = "okay";
-};
-
-&cpu0 {
-	cpu-supply = <&vdd_cpu>;
-};
-
-&cpu1 {
-	cpu-supply = <&vdd_cpu>;
-};
-
-&cpu2 {
-	cpu-supply = <&vdd_cpu>;
-};
-
-&cpu3 {
-	cpu-supply = <&vdd_cpu>;
 };
