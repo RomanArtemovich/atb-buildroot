@@ -5,7 +5,7 @@
 #include <dt-bindings/pinctrl/rockchip.h>
 
 
-#include "rockchip/rk3588.dtsi"
+#include "../rockchip/rk3588.dtsi"
 #include "atb-rk3588-smc-r1-power.dtsi"
 #include "atb-rk3588-smc-r1-soc-systems.dtsi"
 #include "atb-rk3588-smc-r1-connectivity.dtsi"

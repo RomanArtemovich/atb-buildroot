@@ -1,5 +1,5 @@
 /dts-v1/;
-#include "rockchip/rk3568.dtsi"
+#include "../rockchip/rk3568.dtsi"
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/leds/common.h>
 #include <dt-bindings/pinctrl/rockchip.h>

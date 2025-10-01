@@ -1,3 +1,0 @@
-*.elf binary filter=lfs diff=lfs merge=lfs
-*.bin binary filter=lfs diff=lfs merge=lfs
-ddrbin_tool binary filter=lfs diff=lfs merge=lfs

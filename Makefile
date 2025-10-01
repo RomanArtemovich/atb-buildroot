@@ -2,27 +2,11 @@
 CONTAINER_NAME := atb-buildroot
 BUILDROOT := buildroot-2025.02.6
 
-# RK3568 MPC
-TARGETS += atb_rk3568_mpc_r2_mainline_linux_6_1
-TARGETS += atb_rk3568_mpc_r2_vendor_linux_6_1
-TARGETS += atb_rk3568_mpc_r2_vendor_linux_5_10
-TARGETS += atb_rk3568_mpc_r2_vendor_linux_5_10_190_alt
-TARGETS += atb_rk3568_mpc_panel_vendor_linux_6_1
-
-# RK3568 SMC
-TARGETS += atb_rk3568_smc_r2_mainline_linux_6_1
-TARGETS += atb_rk3568_smc_r2_vendor_linux_6_1
-
-TARGETS += atb_rk3568_smc_r3_mainline_linux_6_1
-TARGETS += atb_rk3568_smc_r3_vendor_linux_6_1
-
-# RK3588 SMC
-TARGETS += atb_rk3588_smc_r0_vendor_linux_6_1
-TARGETS += atb_rk3588_smc_r1_vendor_linux_6_1
-TARGETS += atb_rk3588_smc_r1_vendor_linux_5_10_190_alt
-
 # COMMON TARGETS
+TARGETS += atb_arm64_mainline_linux_6_1
 TARGETS += atb_arm64_mainline_linux_6_16
+TARGETS += atb_arm64_vendor_linux_6_1
+TARGETS += atb_arm64_vendor_linux_5_10_190_alt
 
 ################################################################################
 # default make goal

@@ -27,43 +27,15 @@ variables:
 
 
 ################################################################################
-# RK3568 MPC
-atb_rk3568_mpc_r2_mainline_linux_6_1:
+# ARM64
+atb_arm64_mainline_linux_6_1:
   extends: .common
 
-atb_rk3568_mpc_r2_vendor_linux_6_1:
+atb_arm64_mainline_linux_6_16:
   extends: .common
 
-atb_rk3568_mpc_r2_vendor_linux_5_10:
+atb_arm64_vendor_linux_5_10_190_alt:
   extends: .common
 
-atb_rk3568_mpc_r2_vendor_linux_5_10_190_alt:
-  extends: .common
-
-atb_rk3568_mpc_panel_vendor_linux_6_1:
-  extends: .common
-
-################################################################################
-# RK3568 SMC
-atb_rk3568_smc_r2_mainline_linux_6_1:
-  extends: .common
-
-atb_rk3568_smc_r2_vendor_linux_6_1:
-  extends: .common
-
-atb_rk3568_smc_r3_mainline_linux_6_1:
-  extends: .common
-
-atb_rk3568_smc_r3_vendor_linux_6_1:
-  extends: .common
-
-################################################################################
-# RK3588 SMC
-atb_rk3588_smc_r0_vendor_linux_6_1:
-  extends: .common
-
-atb_rk3588_smc_r1_vendor_linux_6_1:
-  extends: .common
-
-atb_rk3588_smc_r1_vendor_linux_5_10_190_alt:
+atb_arm64_vendor_linux_6_1:
   extends: .common

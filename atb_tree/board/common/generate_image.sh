@@ -2,6 +2,13 @@
 
 set -e
 
+# Переключаем пользователя и продолжаем выполнение
+if [ "$(whoami)" != "root" ]; then
+
+    exec sudo -E env "PATH=$PATH" bash "$0" "$@"
+    exit 0
+fi
+
 ROOTFS_SIZE_MB=$2
 
 # Check if a Variable Is a Number
@@ -42,7 +49,7 @@ LABEL Debian
 "
 
 GENIMAGE_TEMPLATE="\
-image boot_image {
+image boot.vfat {
     vfat {
         label = \"boot\"
         files = {
@@ -56,27 +63,15 @@ image boot_image {
 
 image sd_emmc_$IMAGE_NAME.img {
 
-    partition rk0-boot {
-        in-partition-table = false
-        image = "idbloader.img"
-        offset = 32k
-    }
-
     hdimage {
         partition-table-type = \"gpt\"
         gpt-location = 1M
     }
 
-    partition rk1-boot {
-        in-partition-table = false
-        image = \"u-boot.itb\"
-        offset = 8M
-    }
-
     partition boot {
         in-partition-table = true
-        image = \"boot_image\"
-        offset = 10M
+        image = \"boot.vfat\"
+        offset = 32M
     }
 
     partition busybox {
@@ -124,8 +119,6 @@ printf "$EXTLINUX_TEMPLATE" > $BINARIES_DIR/tmp/inputpath/extlinux/extlinux.conf
 ################################################################################
 # Copy files
 cp $BINARIES_DIR/*.dtb $BINARIES_DIR/tmp/inputpath/dtb/atb/
-cp $BINARIES_DIR/idbloader.img $BINARIES_DIR/tmp/inputpath/
-cp $BINARIES_DIR/u-boot.itb $BINARIES_DIR/tmp/inputpath/
 cp $BINARIES_DIR/Image $BINARIES_DIR/tmp/inputpath/
 cp $BINARIES_DIR/rootfs.ext2 $BINARIES_DIR/tmp/inputpath/
 
