@@ -22,7 +22,7 @@
 	vpcie3v3-supply = <&vcc3v3_sys>;
 
 	pinctrl-names = "default";
-	pinctrl-0 = <&pcie20m1_pins>;
+	pinctrl-0 = <&pcie20_reset_pin>;
 	reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_HIGH>;
 	status = "okay";
 };
@@ -45,7 +45,7 @@
 	vpcie3v3-supply = <&vcc3v3_sys>;
 
 	pinctrl-names = "default";
-	pinctrl-0 = <&pcie30x2m1_pins>;
+	pinctrl-0 = <&pcie30_L0_reset_pin>;
 	reset-gpios = <&gpio2 RK_PD6 GPIO_ACTIVE_HIGH>;
 	status = "okay";
 };
@@ -57,8 +57,24 @@
 	vpcie3v3-supply = <&vcc3v3_sys>;
 
 	pinctrl-names = "default";
-	pinctrl-0 = <&pcie30x1m1_pins>;
+	pinctrl-0 = <&pcie30_L1_reset_pin>;
 	reset-gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_HIGH>;
 
 	status = "okay";
+};
+
+//------------------------------------------------------------------------------
+&pinctrl {
+	pcie {
+		pcie20_reset_pin: pcie20-reset-pin {
+			rockchip,pins = <3 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+		pcie30_L0_reset_pin: pcie30-L0-reset-pin {
+			rockchip,pins = <2 RK_PD6 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+		pcie30_L1_reset_pin: pcie30-L1-reset-pin {
+			rockchip,pins = <3 RK_PA1 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+	};
 };
