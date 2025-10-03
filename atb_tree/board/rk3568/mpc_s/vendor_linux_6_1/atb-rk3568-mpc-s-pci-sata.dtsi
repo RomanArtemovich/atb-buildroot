@@ -36,7 +36,6 @@
 
 &pcie30phy {
 	data-lanes = <1 2>;
-	phy-supply = <&pci30_refclk>;
 	status = "okay";
 };
 

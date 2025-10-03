@@ -4,15 +4,11 @@
 #include <dt-bindings/leds/common.h>
 #include <dt-bindings/pinctrl/rockchip.h>
 
-#include "atb-rk3568-mpc-r2-power.dtsi"
-#include "atb-rk3568-mpc-r2-soc-systems.dtsi"
-#include "atb-rk3568-mpc-r2-ethernet.dtsi"
-#include "atb-rk3568-mpc-r2-usb.dtsi"
-// #include "atb-rk3568-mpc-r2-video-dsi.dtsi"
-#include "atb-rk3568-mpc-r2-video-hdmi.dtsi"
-// #include "atb-rk3568-mpc-r2-video-lvds.dtsi"
-#include "atb-rk3568-mpc-r2-pcie.dtsi"
-#include "atb-rk3568-mpc-r2-wireless.dtsi"
+#include "atb-rk3568-mpc-s-power.dtsi"
+#include "atb-rk3568-mpc-s-gmac.dtsi"
+#include "atb-rk3568-mpc-s-pci-sata.dtsi"
+#include "atb-rk3568-mpc-s-usb.dtsi"
+#include "atb-rk3568-mpc-s-soc-systems.dtsi"
 
 / {
 	model = "atb-rk3568-mpc-s,vendor_linux_6_1";
