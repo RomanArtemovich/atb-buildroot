@@ -1,0 +1,118 @@
+//==============================================================================
+// POWER
+//==============================================================================
+/ {
+	usb_power: usb-switch {
+		compatible = "regulator-fixed";
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb_power_en>;
+		regulator-name = "usb_power";
+		vin-supply = <&vcc5v0_sys>;
+		regulator-always-on;
+		regulator-boot-on;
+		gpio = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+};
+
+&pinctrl {
+	usb {
+		usb_power_en: usb_power_en {
+			rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+//==============================================================================
+// PHYs
+//==============================================================================
+
+// Connected to USB_3_HOST1-SS
+&combphy1_usq {
+	phy-supply = <&usb_power>;
+	status = "okay";
+};
+
+// Contain usb2phy0_host and usb2phy0_otg ports
+&usb2phy0 {
+	status = "okay";
+};
+
+// Connected to USB2_HOST2-DP/DM
+&u2phy0_host {
+	status = "okay";
+};
+
+// Connected to USB_3_OTG0-DP/DM
+&u2phy0_otg {
+	phy-supply = <&usb_power>;
+	status = "okay";
+};
+
+// Contain usb2phy1_host and usb2phy1_otg ports
+&usb2phy1 {
+	status = "okay";
+};
+
+// Connected to USB2_HOST3-DP/DM
+&u2phy1_host {
+	status = "okay";
+};
+
+// Connected to USB_3_HOST1-DP/DM
+&u2phy1_otg {
+	status = "okay";
+};
+
+//==============================================================================
+// Controllers
+//==============================================================================
+
+// USB 3.0 Controller
+// Connected to combphy0 and usb2phy0_otg
+&usbdrd30 {
+	status = "okay";
+};
+
+&usbdrd_dwc3 {
+	status = "okay";
+
+	// disconnect combphy0
+	phys = <&usb2phy0_otg>;
+	phy-names = "usb2-phy";
+	dr_mode = "host";
+};
+
+// USB 3.0 Controller
+// Connected to combphy1 and usb2phy1_otg
+&usbhost30 {
+	status = "okay";
+};
+
+&usbhost_dwc3 {
+	status = "okay";
+};
+
+// USB 1.1 Controller
+// Connected to usb2phy0_host
+&usb_host0_ohci {
+	status = "okay";
+};
+
+// USB 2.0 Controller
+// Connected to usb2phy0_host
+&usb_host0_ehci {
+	status = "okay";
+};
+
+// USB 1.1 Controller
+// Connected to usb2phy1_host
+&usb_host1_ohci {
+	status = "okay";
+};
+
+// USB 2.0 Controller
+// Connected to usb2phy1_host
+&usb_host1_ehci {
+	status = "okay";
+};
