@@ -8,8 +8,6 @@
 		pinctrl-0 = <&usb_power_en>;
 		regulator-name = "usb_power";
 		vin-supply = <&vcc5v0_sys>;
-		regulator-always-on;
-		regulator-boot-on;
 		gpio = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
 	};
