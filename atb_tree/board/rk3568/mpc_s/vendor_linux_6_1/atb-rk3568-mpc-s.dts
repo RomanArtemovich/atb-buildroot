@@ -132,7 +132,7 @@
 };
 
 &i2c5 {
-	pinctrl-0 = <&i2c5m0_xfer>;
+	pinctrl-0 = <&i2c5m0_pu_xfer>;
 	pinctrl-names = "default";
 	status = "okay";
 
@@ -148,4 +148,16 @@
 &saradc {
 	vref-supply = <&vcca_1v8>;
 	status = "okay";
+};
+
+&pinctrl {
+	i2c5 {
+		i2c5m0_pu_xfer: i2c5m0-pu-xfer {
+			rockchip,pins =
+				/* i2c5_sclm0 */
+				<3 RK_PB3 4 &pcfg_pull_up_smt>,
+				/* i2c5_sdam0 */
+				<3 RK_PB4 4 &pcfg_pull_up_smt>;
+		};
+	};
 };
