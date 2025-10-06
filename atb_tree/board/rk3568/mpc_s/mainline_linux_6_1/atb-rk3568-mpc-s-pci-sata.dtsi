@@ -36,8 +36,6 @@
 	status = "okay";
 };
 
-// TODO: заменить pcie30x1m1_pins и pcie30x2m1_pins на gpio
-
 // Lane 0
 &pcie3x2 {
 	bifurcation;
