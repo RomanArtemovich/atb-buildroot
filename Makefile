@@ -30,7 +30,7 @@ $(TARGETS):
 		--build-arg GID=$(shell id -g) \
 		--tag $(CONTAINER_NAME) .
 
-	docker run --interactive --tty \
+	docker run --interactive --tty --rm \
 		--hostname $(CONTAINER_NAME) \
 		--workdir /build/output \
 		--volume ./atb_tree:/build/atb_tree \
