@@ -15,8 +15,6 @@ RUN apt -y install git dosfstools mtools swig uuid-dev libgnutls28-dev
 RUN apt -y install python3 python-is-python3
 RUN apt -y install ca-certificates sudo
 
-RUN cpan Data::Dumper English ExtUtils::MakeMaker Thread::Queue FindBin IPC::Cmd
-
 RUN mkdir -p build/buildroot build/atb_tree build/output
 
 RUN groupadd -g $GID $USERNAME \
