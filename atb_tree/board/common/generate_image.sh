@@ -22,6 +22,7 @@ fi
 # Random PARTUUID
 BUSYBOX_PARTUUID=$(cat /proc/sys/kernel/random/uuid)
 DEBIAN_PARTUUID=$(cat /proc/sys/kernel/random/uuid)
+BOOT_PARTUUID=$(cat /proc/sys/kernel/random/uuid)
 
 ################################################################################
 # Image filename by defconfig
@@ -70,6 +71,7 @@ image sd_emmc_$IMAGE_NAME.img {
 
     partition boot {
         in-partition-table = true
+        partition-uuid = "$BOOT_PARTUUID"
         image = \"boot.vfat\"
         offset = 32M
     }
@@ -77,14 +79,14 @@ image sd_emmc_$IMAGE_NAME.img {
     partition busybox {
         in-partition-table = true
         partition-type-uuid = L
-        partition-uuid = $BUSYBOX_PARTUUID
+        partition-uuid = "$BUSYBOX_PARTUUID"
         image = \"rootfs.ext2\"
     }
 
     partition Debian {
         in-partition-table = true
         partition-type-uuid = L
-        partition-uuid = $DEBIAN_PARTUUID
+        partition-uuid = "$DEBIAN_PARTUUID"
         image = \"debian_12.ext4\"
     }
 }
@@ -131,6 +133,7 @@ tar -xf $ROOTFS_TAR_GZ -C $BINARIES_DIR/tmp/rootfs
 cp -rf $TARGET_DIR/lib/modules $BINARIES_DIR/tmp/rootfs/usr/lib/
 printf "$EXPAND_ROOTFS_SCRIPT" > $BINARIES_DIR/tmp/rootfs/root/expand_rootfs.sh
 chmod +x $BINARIES_DIR/tmp/rootfs/root/expand_rootfs.sh
+echo "PARTUUID=$BOOT_PARTUUID /boot vfat defaults 0 2" >> $BINARIES_DIR/tmp/rootfs/etc/fstab
 mkfs.ext4 $BINARIES_DIR/tmp/inputpath/debian_12.ext4 -L "Debian 12" -d $BINARIES_DIR/tmp/rootfs
 
 ################################################################################
