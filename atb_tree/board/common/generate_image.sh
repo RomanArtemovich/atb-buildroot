@@ -121,6 +121,7 @@ printf "$EXTLINUX_TEMPLATE" > $BINARIES_DIR/tmp/inputpath/extlinux/extlinux.conf
 ################################################################################
 # Copy files
 cp $BINARIES_DIR/*.dtb $BINARIES_DIR/tmp/inputpath/dtb/atb/
+cp $BINARIES_DIR/*.dtbo $BINARIES_DIR/tmp/inputpath/dtb/atb/ || true
 cp $BINARIES_DIR/Image $BINARIES_DIR/tmp/inputpath/
 cp $BINARIES_DIR/rootfs.ext2 $BINARIES_DIR/tmp/inputpath/
 

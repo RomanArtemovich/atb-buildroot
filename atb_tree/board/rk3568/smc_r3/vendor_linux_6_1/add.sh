@@ -1,6 +1,7 @@
 #!/bin/bash
 
 DTB_FILE="atb-rk3568-smc-r3.dtb"
+DTBO_FILE="atb-rk3568-smc-r3-sata-overlay.dtbo"
 
 SRC_DIR=${BR2_EXTERNAL_ATB_TREE_PATH}/board/rk3568/smc_r3/vendor_linux_6_1
 DST_DIR=${BASE_DIR}/build/linux-custom/arch/arm64/boot/dts
@@ -37,4 +38,8 @@ done
 
 if ! grep -q "dtb-y += ${DTB_FILE}" "${DST_DIR}/Makefile"; then
     echo "dtb-y += ${DTB_FILE}" >> "${DST_DIR}/Makefile"
+fi
+
+if ! grep -q "dtbo-y += ${DTBO_FILE}" "${DST_DIR}/Makefile"; then
+    echo "dtbo-y += ${DTBO_FILE}" >> "${DST_DIR}/Makefile"
 fi
