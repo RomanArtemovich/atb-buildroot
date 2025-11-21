@@ -1,61 +1,42 @@
 /dts-v1/;
 /plugin/;
 
-#include <dt-bindings/phy/phy.h>
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/pinctrl/rockchip.h>
 
 /*
- * Overlay: переключает combphy0_us с USB3 (DRD) на SATA0.
- * - Добавляет регулятор питания для SATA на GPIO0_A7
- * - Настраивает pinctrl
- * - Включает sata0 и подает питание на combphy0_us
- * - Переводит usbdrd в режим только USB2 (без superspeed)
+ * Overlay: отключает USB3 SuperSpeed и включает SATA.
  */
 
 / {
+	compatible = "rockchip,rk3568";
+
+	// Переключаем мультиплексор D24 c USB на SATA
 	fragment@0 {
 		target-path = "/";
 		__overlay__ {
-			sata_enable: sata-enable {
+			mux_to_sata: mux-to-sata {
 				compatible = "regulator-fixed";
-				gpio = <&gpio0 RK_PA7 GPIO_ACTIVE_LOW>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&sata_enable_pin>;
-				regulator-name = "sata_enable";
+				regulator-name = "mux_to_sata";
 				vin-supply = <&vcc5v0_sys>;
+				gpio = <&gpio0 RK_PA7 GPIO_ACTIVE_LOW>;
 				enable-active-low;
 				regulator-always-on;
-				regulator-boot-on;
 			};
 		};
 	};
 
-	/* pinctrl для GPIO питания SATA */
+	// Включаем SATA0
 	fragment@1 {
-		target-path = "/pinctrl";
-		__overlay__ {
-			sata {
-				sata_enable_pin: sata-enable-pin {
-					rockchip,pins = <0 RK_PA7 RK_FUNC_GPIO &pcfg_pull_none>;
-				};
-			};
-		};
-	};
-
-	/* Включаем SATA0 и переназначаем PHY на combphy0_us (SATA) */
-	fragment@2 {
-		target-path = "/sata@fc400000";
+		target = <&sata0>;
 		__overlay__ {
 			status = "okay";
-			phys = <&combphy0_us PHY_TYPE_SATA>;
-			phy-names = "sata-phy";
 		};
 	};
 
-	/* Ограничиваем DWC3 до USB2 (high-speed) чтобы освободить combphy */
-	fragment@3 {
-		target-path = "/usbdrd/usb@fcc00000";
+	// Отключаем combphy0 от USB3 чтобы использовать его для SATA
+	fragment@2 {
+		target = <&usbdrd_dwc3>;
 		__overlay__ {
 			phys = <&u2phy0_otg>;
 			phy-names = "usb2-phy";
