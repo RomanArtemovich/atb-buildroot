@@ -40,12 +40,14 @@ LABEL busybox
     MENU LABEL busybox
     kernel /Image
     fdtdir /dtb
+    # fdtoverlays /dtb/atb/
     append root=PARTUUID=$BUSYBOX_PARTUUID rootfstype=ext4 rw rootwait
 
 LABEL Debian
     MENU LABEL Debian
     kernel /Image
     fdtdir /dtb
+    # fdtoverlays /dtb/atb/
     append root=PARTUUID=$DEBIAN_PARTUUID rootfstype=ext4 rw rootwait
 "
 
