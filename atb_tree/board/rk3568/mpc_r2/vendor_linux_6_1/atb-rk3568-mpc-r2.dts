@@ -12,7 +12,6 @@
 #include "atb-rk3568-mpc-r2-video-hdmi.dtsi"
 // #include "atb-rk3568-mpc-r2-video-lvds.dtsi"
 #include "atb-rk3568-mpc-r2-pcie.dtsi"
-#include "atb-rk3568-mpc-r2-wireless.dtsi"
 
 / {
 	model = "atb-rk3568-mpc-r2,vendor_linux_6_1";

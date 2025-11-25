@@ -1,0 +1,29 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+/*
+ * Overlay: отключает PCI и включает SATA в слоте MPCIE.
+ */
+
+/ {
+	compatible = "rockchip,rk3568";
+
+	// Отключаем PCIe2x1 чтобы использовать его для SATA
+	fragment@0 {
+		target = <&pcie2x1>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	// Включаем SATA2
+	fragment@1 {
+		target = <&sata2>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+};
