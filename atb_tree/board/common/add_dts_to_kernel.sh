@@ -32,12 +32,14 @@ add_dts_to_kernel() {
     done
 
     if ! grep -q "dtb-y += ${DTB_FILE}" "${DST_DIR}/Makefile"; then
-        echo "dtb-y += ${DTB_FILE}" >> "${DST_DIR}/Makefile"
+        echo "dtb-y += ${DTB_FILE}.dtb" >> "${DST_DIR}/Makefile"
+        echo "DTC_FLAGS_${DTB_FILE} := -@" >> "${DST_DIR}/Makefile" # для работы overlay
     fi
 
+    # Добавляем оверлеи
     for dtbo in ${DTBO_FILE}; do
         if ! grep -q "dtbo-y += ${dtbo}" "${DST_DIR}/Makefile"; then
-            echo "dtbo-y += ${dtbo}" >> "${DST_DIR}/Makefile"
+            echo "dtbo-y += ${dtbo}.dtbo" >> "${DST_DIR}/Makefile"
         fi
     done
 }

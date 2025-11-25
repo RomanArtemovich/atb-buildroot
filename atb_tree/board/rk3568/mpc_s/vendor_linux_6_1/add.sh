@@ -1,6 +1,6 @@
 #!/bin/bash
 
-DTB_FILE="atb-rk3568-mpc-s.dtb"
+DTB_FILE="atb-rk3568-mpc-s"
 
 SRC_DIR=${BR2_EXTERNAL_ATB_TREE_PATH}/board/rk3568/mpc_s/vendor_linux_6_1
 DST_DIR=${BASE_DIR}/build/linux-custom/arch/arm64/boot/dts
