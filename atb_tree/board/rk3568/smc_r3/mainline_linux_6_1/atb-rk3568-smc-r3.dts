@@ -7,11 +7,9 @@
 #include "atb-rk3568-smc-r3-connectivity.dtsi"
 #include "atb-rk3568-smc-r3-power.dtsi"
 #include "atb-rk3568-smc-r3-ethernet.dtsi"
-#include "atb-rk3568-smc-r3-i2s-sound.dtsi"
 #include "atb-rk3568-smc-r3-usb.dtsi"
 #include "atb-rk3568-smc-r3-video.dtsi"
 #include "atb-rk3568-smc-r3-pcie.dtsi"
-#include "atb-rk3568-smc-r3-wireless.dtsi"
 
 / {
 	model = "atb-rk3568-smc-r3,mainline_linux_6_1";
@@ -37,6 +35,13 @@
 
 // console
 &uart2 {
+	status = "okay";
+};
+
+// GPS
+&uart9 {
+	pinctrl-0 = <&uart9m2_xfer>;
+	pinctrl-names = "default";
 	status = "okay";
 };
 

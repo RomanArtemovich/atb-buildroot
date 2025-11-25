@@ -10,6 +10,7 @@ BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_ATB_TREE_PATH)/board/common/kernel_config/arm64_mainline_linux_6_16.config"
 BR2_LINUX_KERNEL_DTS_SUPPORT=y
 BR2_LINUX_KERNEL_INTREE_DTS_NAME="atb/atb-rk3568-mpc-r2 atb/atb-rk3568-mpc-s atb/atb-rk3568-smc-r3 atb/atb-rk3568-smc-r2"
+BR2_LINUX_KERNEL_INTREE_DTSO_NAMES="atb/overlay-atb-rk3568-smc-r3-sata atb/overlay-atb-rk3568-smc-r3-wifi-bt"
 BR2_TARGET_ROOTFS_EXT2=y
 BR2_TARGET_ROOTFS_EXT2_LABEL="busybox"
 BR2_TARGET_ROOTFS_EXT2_SIZE="150M"

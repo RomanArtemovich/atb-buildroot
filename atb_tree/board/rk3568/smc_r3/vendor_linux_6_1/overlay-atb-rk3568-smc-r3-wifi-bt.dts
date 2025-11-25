@@ -43,8 +43,6 @@
 			max-frequency = <50000000>;
 			drv-type = <2>;
 			cap-sd-highspeed;
-			sd-uhs-sdr50;
-			sd-uhs-sdr104;
 			keep-power-in-suspend;
 			enable-sdio-wakeup;
 			cap-sdio-irq;

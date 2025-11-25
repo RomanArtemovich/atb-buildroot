@@ -31,8 +31,8 @@ DST_DIR=${DST_DIR}/atb
 mkdir -p ${DST_DIR}
 touch ${DST_DIR}/Makefile
 
-# Создаем символьные ссылки только на файлы dts и dtsi
-for file in $(find ${SRC_DIR} -type f -name "*.dts" -o -name "*.dtsi"); do
+# Создаем символьные ссылки только на файлы dts, dtsi и dtso
+for file in $(find ${SRC_DIR} -type f -name "*.dts*"); do
     filename=$(echo ${file} | sed "s|${SRC_DIR}/||")
     ln -f -s "${file}" "${DST_DIR}/${filename}"
 done
