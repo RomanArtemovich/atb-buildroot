@@ -16,8 +16,6 @@
 		__overlay__ {
 			wifi_pwrseq: wifi-pwrseq {
 				compatible = "mmc-pwrseq-simple";
-				clocks = <&pcf8563>;
-				clock-names = "ext_clock";
 				pinctrl-names = "default";
 				pinctrl-0 = <&wlan_en_pin>;
 
