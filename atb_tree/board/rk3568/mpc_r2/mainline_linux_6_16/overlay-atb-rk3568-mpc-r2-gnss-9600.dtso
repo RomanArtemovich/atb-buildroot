@@ -1,0 +1,66 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+
+/*
+ * Overlay: Подключает GNSS модуль.
+ */
+
+/ {
+	compatible = "rockchip,rk3568";
+
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			gnss_power: gnss-power {
+				compatible = "regulator-fixed";
+				gpio = <&gpio0 RK_PC4 GPIO_ACTIVE_HIGH>;
+				regulator-name = "gnss_power";
+				vin-supply = <&vcc3v3_sys>;
+				enable-active-high;
+				regulator-always-on;
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&uart0>;
+		__overlay__ {
+			status = "okay";
+
+			gnss {
+				compatible = "u-blox,neo-8", "linx,r4", "globaltop,pa6h";
+				reg = <0>;
+				current-speed = <9600>;
+				vcc-supply = <&gnss_power>;
+			};
+		};
+	};
+
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			gnss_pps: gnss-pps {
+				compatible = "pps-gpio";
+				pinctrl-names = "default";
+				pinctrl-0 = <&pps_pin>;
+				gpios = <&gpio3 RK_PA5 GPIO_ACTIVE_HIGH>;
+				status = "okay";
+			};
+
+		};
+	};
+
+	fragment@3 {
+		target = <&pinctrl>;
+		__overlay__ {
+			pps {
+				pps_pin: pps-pin {
+					rockchip,pins = <3 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
+				};
+			};
+		};
+	};
+};
